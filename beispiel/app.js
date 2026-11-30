@@ -42,12 +42,12 @@
     nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget) && e.relatedTarget !== menuKnopf) zu(); });
   }
 
-  /* ---------- Hintergrundvideo: läuft ruhig im Hintergrund, Steuerung als kleiner Textlink im Fuß ---------- */
+  /* ---------- Hintergrundvideo: läuft ruhig im Hintergrund, Steuerung als kleiner Textlink unten rechts im Hero ---------- */
   const video = document.querySelector('[data-hintergrundvideo]');
   const vSteuer = document.querySelector('[data-video-steuerung]');
   if (video) {
     let vomNutzerPausiert = reduziert.matches;
-    const beschriften = () => { if (vSteuer) vSteuer.textContent = video.paused ? 'Hintergrundvideo abspielen' : 'Hintergrundvideo anhalten'; };
+    const beschriften = () => { if (vSteuer) vSteuer.textContent = video.paused ? 'Video abspielen' : 'Video anhalten'; };
     if (vSteuer) {
       vSteuer.addEventListener('click', () => {
         if (video.paused) { vomNutzerPausiert = false; video.play().catch(() => {}); }
