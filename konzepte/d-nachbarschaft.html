@@ -25,18 +25,18 @@ body{margin:0;background:var(--leinen);color:var(--text);font:400 1.125rem/1.6 v
 a{color:var(--tanne)}
 :focus-visible{outline:3px solid var(--tanne);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1200px;margin:0 auto;padding:0 var(--gutter)}
-.draft{background:var(--moos);color:var(--tanne);font-size:.875rem;text-align:center;padding:6px var(--gutter)}
+.draft{background:var(--moos);color:var(--tanne);font:500 .875rem/1.5 var(--head);text-align:center;padding:6px var(--gutter)}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:8px;background:#fff;padding:8px;z-index:10}
-header{padding:16px 0}
+header{padding:16px 0;position:relative}
 .bar{display:flex;align-items:center;justify-content:space-between;background:var(--white);border-radius:999px;padding:10px 12px 10px 22px}
 .brand{font:700 1.375rem/1 var(--head);color:var(--tanne);text-decoration:none;display:flex;align-items:center;gap:10px}
 .brand svg{width:28px;height:28px}
 nav ul{list-style:none;margin:0;padding:0;display:flex;gap:6px}
-nav a{display:block;padding:10px 16px;border-radius:999px;color:var(--text);text-decoration:none;font-weight:700;font-size:1rem}
+nav a{display:block;padding:10px 12px;border-radius:999px;color:var(--text);text-decoration:none;font-weight:700;font-size:1rem}
 nav a:hover{background:var(--moos)}
 details.mnav{display:none}
 details.mnav summary{list-style:none;cursor:pointer;background:var(--tanne);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700}
-details.mnav ul{position:absolute;left:16px;right:16px;top:86px;background:var(--white);border-radius:var(--r);flex-direction:column;padding:10px;z-index:6;box-shadow:0 10px 30px rgba(26,42,34,.12)}
+details.mnav ul{position:absolute;left:16px;right:16px;top:100%;background:var(--white);border-radius:var(--r);flex-direction:column;padding:10px;z-index:6;box-shadow:0 10px 30px rgba(26,42,34,.12)}
 /* Bento-Hero */
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:10px}
 .cell{border-radius:var(--r);padding:28px;position:relative;overflow:hidden}
@@ -87,15 +87,18 @@ h2{font:700 clamp(1.9rem,3.6vw,2.7rem)/1.1 var(--head);letter-spacing:-.015em;ma
 .contact .info{background:var(--tanne);color:#fff;border-radius:var(--r);padding:32px}
 .contact .info h2{color:#fff}
 .contact .info a{color:#fff}
+.contact .info :focus-visible,.hero :focus-visible{outline-color:#fff}
+.sticky :focus-visible{outline-color:var(--tanne);box-shadow:0 0 0 6px #fff}
+address,.contact .info a{font-family:var(--head);font-weight:500}
 address{font-style:normal;color:#E6EFE9}
 form{background:var(--white);border-radius:var(--r);padding:32px;display:grid;gap:14px}
 label{font-weight:700;font-size:1rem;display:grid;gap:6px}
-input,select,textarea{font:inherit;padding:13px 16px;border:2px solid #8C978F;border-radius:14px;background:var(--leinen);color:var(--text)}
+input,select,textarea{font:inherit;padding:13px 16px;border:2px solid #6F7A72;border-radius:14px;background:var(--leinen);color:var(--text)}
 .btn{background:var(--tanne);color:#fff;border:0;padding:15px 28px;font:700 1.0625rem/1 var(--head);border-radius:999px;cursor:pointer;justify-self:start}
 .btn:hover{background:var(--tanne-dark)}
 .note{font-size:.9375rem;color:var(--muted);margin:0}
 .logos{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.logos span{border:2px dashed #8C978F;border-radius:999px;padding:8px 16px;font-size:.875rem;color:var(--muted)}
+.logos span{border:2px dashed #6F7A72;border-radius:999px;padding:8px 16px;font-size:.875rem;color:var(--muted)}
 footer{margin-top:80px;padding:28px 0;border-top:1px solid var(--line);font-size:1rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .sticky{position:fixed;left:8px;right:8px;bottom:8px;display:none;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--white);border-radius:999px;padding:6px;box-shadow:0 8px 30px rgba(26,42,34,.18);z-index:5}
@@ -109,19 +112,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   .svc a.wide{grid-column:auto}
   .contact .info,form{padding:24px 20px}
   .sticky{display:grid}
+  html{scroll-padding-bottom:104px}
+  .trio{display:none}
 }
 @media (min-width:901px){body{padding-bottom:0}}
+summary::-webkit-details-marker{display:none}
+.arr{width:1em;height:1em;vertical-align:-.15em}
+mark.tbc{background:#FFF3B0;color:#2A1C15;padding:0 .25em;font-style:normal}
+.tbc-box{background:#FFF3B0;color:#2A1C15;padding:10px 14px;font-size:.9375rem;border-left:4px solid #2A1C15}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
-<div class="draft">Konzept D · Entwurf mit Platzhaltern – Inhalte vom Betrieb zu bestätigen</div>
+<div class="draft">Konzept D · Entwurf mit Platzhaltern. Firmendaten und Leistungen aus der bisherigen Website (Stand 30.11.2026), vom Betrieb zu bestätigen</div>
 <header><div class="wrap">
   <div class="bar">
     <a class="brand" href="#"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 15 14 5l11 10" stroke="#1F4D3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 13v10h14V13" stroke="#E9A15F" stroke-width="3" stroke-linecap="round"/></svg>Davidach</a>
     <nav aria-label="Hauptmenü">
-      <ul class="desk"><li><a href="#leistungen">Leistungen</a></li><li><a href="#referenzen">Referenzen</a></li><li><a href="#">Zertifikate</a></li><li><a href="#">Konfigurator</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
-      <details class="mnav"><summary>Menü</summary><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#referenzen">Referenzen</a></li><li><a href="#">Zertifikate</a></li><li><a href="#">Dachfenster-Konfigurator</a></li><li><a href="#kontakt">Kontakt</a></li></ul></details>
+      <ul class="desk"><li><a href="#leistungen">Leistungen</a></li><li><a href="#referenzen">Referenzen</a></li><li><a href="#">Zertifikate <mark class="tbc">[Platzhalter]</mark></a></li><li><a href="#">Dachfenster-Konfigurator</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+      <details class="mnav"><summary>Menü</summary><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#referenzen">Referenzen</a></li><li><a href="#">Zertifikate <mark class="tbc">[Platzhalter]</mark></a></li><li><a href="#">Dachfenster-Konfigurator</a></li><li><a href="#kontakt">Kontakt</a></li></ul></details>
     </nav>
   </div>
 </div></header>
@@ -130,17 +139,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     <div class="bento">
       <div class="cell hero">
         <span class="pill">Dachdecker-Meisterbetrieb in Nürnberg</span>
-        <div><h1>Ein gutes Dach gibt Ruhe für Jahrzehnte.</h1>
-        <p>Wir decken, dichten, bauen aus und reparieren – in Nürnberg und Mittelfranken, mit eigenem Gerüst und kurzen Wegen.</p></div>
+        <div><h1>Ein gutes Dach gibt Ihnen Ruhe.</h1>
+        <p>Wir decken, dichten, bauen aus und reparieren – in Nürnberg und Mittelfranken, mit eigenem Gerüst.</p></div>
         <svg class="roof" viewBox="0 0 200 140" aria-hidden="true"><path d="M10 80 100 10l90 70M30 70v60h140V70" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/></svg>
       </div>
       <div class="cell photo" role="img" aria-label="Platzhalter: Dachdecker bei der Arbeit, ohne erkennbare Gesichter">
         <svg viewBox="0 0 300 213" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="230" cy="50" r="28" fill="#E9A15F" opacity=".6"/><path d="M0 213 L0 140 L120 70 L240 140 L240 213Z" fill="#E9A15F" opacity=".45"/></svg>
         <span>Foto folgt</span>
       </div>
-      <div class="cell meister"><b>Vom Meister geführt</b><p>Dachdeckermeister David Gevorgyan plant und begleitet Ihr Projekt persönlich. <em>[bestätigen]</em></p></div>
+      <div class="cell meister"><b>Vom Meister geführt</b><p>Dachdeckermeister David Gevorgyan plant und begleitet Ihr Projekt persönlich. <mark class="tbc">[bestätigen]</mark></p></div>
     </div>
-    <div class="trio" aria-label="Kontaktwege">
+    <div class="trio" role="group" aria-label="Kontaktwege">
       <a href="tel:+4991166480588"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></i><span><b>Anrufen</b><small>0911 66 480 588</small></span></a>
       <a href="https://wa.me/4915750166677"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.3A8.5 8.5 0 1 1 21 12z"/></svg></i><span><b>WhatsApp</b><small>0157 501 666 77</small></span></a>
       <a href="#kontakt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/></svg></i><span><b>Anfrage senden</b><small>Formular ausfüllen</small></span></a>
@@ -149,13 +158,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 
   <section id="leistungen"><div class="wrap">
     <h2>Wobei wir helfen</h2>
-    <p class="intro">Fünf Bereiche aus einer Hand. Wählen Sie, worum es geht.</p>
+    <p class="intro">Fünf Bereiche. Wählen Sie, worum es geht.</p>
     <div class="svc">
-      <a class="wide" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 14 12 5l10 9"/><path d="M6 12v8h12v-8"/></svg></span><h3>Steildach</h3><p>Neueindeckung und Umdeckung mit Ziegel, Schiefer oder Metall, dazu Dachfenster, Gauben und Spenglerarbeiten.</p><span class="more">Mehr zum Steildach →</span></a>
-      <a href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h18v11H3zM3 9l2-4h14l2 4"/></svg></span><h3>Flachdach</h3><p>Dauerhaft dicht – auch Garage und Balkon.</p><span class="more">Mehr →</span></a>
-      <a href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20 12 6l9 14zM9 20v-5h6v5"/></svg></span><h3>Dach-Innenausbau</h3><p>Aus dem Speicher wird Wohnraum.</p><span class="more">Mehr →</span></a>
-      <a href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 0-2-2z"/></svg></span><h3>Reparatur &amp; Wartung</h3><p>Kleine Schäden finden, bevor sie groß werden.</p><span class="more">Mehr →</span></a>
-      <a href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3v18M19 3v18M5 8h14M5 14h14M5 20h14"/></svg></span><h3>Eigenes Gerüst</h3><p>Passend für jede Dachform, ohne Fremdfirma.</p><span class="more">Mehr →</span></a>
+      <a class="wide" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 14 12 5l10 9"/><path d="M6 12v8h12v-8"/></svg></span><h3>Steildach</h3><p>Neueindeckung und Umdeckung mit Ziegel, Schiefer oder Metall, dazu Dachfenster, Gauben und Spenglerarbeiten.</p><span class="more">Mehr zum Steildach <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+      <a href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h18v11H3zM3 9l2-4h14l2 4"/></svg></span><h3>Flachdach</h3><p>Abdichtung – auch für Garage und Balkon.</p><span class="more">Mehr <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+      <a href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20 12 6l9 14zM9 20v-5h6v5"/></svg></span><h3>Dach-Innenausbau</h3><p>Aus dem Speicher wird Wohnraum.</p><span class="more">Mehr <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+      <a href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 0-2-2z"/></svg></span><h3>Reparatur &amp; Wartung</h3><p>Kleine Schäden finden, bevor sie groß werden.</p><span class="more">Mehr <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+      <a href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3v18M19 3v18M5 8h14M5 14h14M5 20h14"/></svg></span><h3>Eigenes Gerüst</h3><p>Aus eigenem Bestand, passend für jede Dachform.</p><span class="more">Mehr <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
     </div>
   </div></section>
 
@@ -164,14 +173,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     <p class="intro">Ohne Umwege – vom ersten Anruf bis zur Abnahme.</p>
     <ol class="steps">
       <li><b>Kennenlernen</b><p>Sie melden sich per Telefon, WhatsApp oder Formular.</p></li>
-      <li><b>Besichtigung &amp; Angebot</b><p>Wir schauen uns das Dach an und machen ein Angebot. <em>[Konditionen bestätigen]</em></p></li>
-      <li><b>Ausführung</b><p>Eigenes Team, eigenes Gerüst, abgestimmter Zeitplan.</p></li>
+      <li><b>Besichtigung &amp; Angebot</b><p>Wir schauen uns das Dach an und machen ein Angebot. <mark class="tbc">[Konditionen bestätigen]</mark></p></li>
+      <li><b>Ausführung</b><p>Ausführung mit eigenem Gerüst nach abgestimmtem Zeitplan.</p></li>
     </ol>
   </div></section>
 
   <section id="referenzen"><div class="wrap">
     <h2>Projekte aus der Region</h2>
-    <p class="intro">Hier stehen bald echte Projekte – mit Freigabe der Bauherren.</p>
+    <p class="intro tbc-box">[Platzhalter: Projektbeschreibungen folgen nach Freigabe durch Betrieb und Bauherren]</p>
     <div class="refs">
       <article><div class="img" role="img" aria-label="Platzhalter Referenzfoto">Foto folgt</div><div class="t"><h3>Neues Ziegeldach</h3><p>Nürnberg-[Stadtteil] · [Zeitraum]</p></div></article>
       <article><div class="img" role="img" aria-label="Platzhalter Referenzfoto">Foto folgt</div><div class="t"><h3>Flachdach saniert</h3><p>[Ort] · [Zeitraum]</p></div></article>
@@ -182,19 +191,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <section id="kontakt"><div class="wrap">
     <div class="contact">
       <div class="info"><h2>Wir freuen uns auf Ihre Nachricht</h2><address><b style="color:#fff">Dachdeckerei DAVIDACH e.K.</b><br>Julius-Loßmann-Str. 22a<br>90469 Nürnberg<br><br><a href="tel:+4991166480588">0911 66 480 588</a><br><a href="https://wa.me/4915750166677">WhatsApp 0157 501 666 77</a><br><a href="mailto:info@davidach.de">info@davidach.de</a></address></div>
-      <form action="#kontakt" aria-describedby="fnote">
-        <label>Name <input name="name" autocomplete="name" required></label>
-        <label>Telefon oder E-Mail <input name="kontakt" required></label>
+      <form method="post" action="#kontakt" novalidate>
+        <label>Name (Pflicht) <input name="name" autocomplete="name" required></label>
+        <label>Telefon oder E-Mail (Pflicht) <input name="kontakt" required></label>
         <label>Worum geht es? <select name="leistung"><option>Steildach</option><option>Flachdach</option><option>Dach-Innenausbau</option><option>Reparatur / Wartung</option><option>Sonstiges</option></select></label>
         <label>Ihre Nachricht <textarea name="nachricht" rows="4"></textarea></label>
         <p class="note" id="fnote">Entwurf: Formular sendet nichts. Mehr in der <a href="#">Datenschutzerklärung</a>.</p>
-        <button class="btn" type="submit">Anfrage senden</button>
+        <button class="btn" type="button" aria-describedby="fnote">Anfrage senden</button>
       </form>
     </div>
-    <div class="logos" aria-label="Partner und Mitgliedschaften (Platzhalter)"><span>Logo Innung – Freigabe ausstehend</span><span>Logo VELUX – Freigabe ausstehend</span><span>Weitere Siegel – Freigabe ausstehend</span></div>
+    <div class="logos" role="group" aria-label="Partner und Mitgliedschaften (Platzhalter)"><span>Logo Innung – Freigabe ausstehend</span><span>Logo VELUX – Freigabe ausstehend</span><span>Weitere Siegel – Freigabe ausstehend</span></div>
   </div></section>
 </main>
 <footer><div class="wrap"><span>© Dachdeckerei DAVIDACH e.K.</span><span><a href="#">Impressum</a> · <a href="#">Datenschutz</a></span></div></footer>
-<div class="sticky" aria-label="Schnellkontakt"><a href="tel:+4991166480588">Anrufen</a><a href="https://wa.me/4915750166677">WhatsApp</a><a href="#kontakt">Anfrage</a></div>
+<div class="sticky" role="group" aria-label="Schnellkontakt"><a href="tel:+4991166480588">Anrufen</a><a href="https://wa.me/4915750166677">WhatsApp</a><a href="#kontakt">Anfrage</a></div>
 </body>
 </html>
