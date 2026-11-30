@@ -99,8 +99,8 @@ mark.platzhalter{background:var(--c-mark);color:var(--c-ink);padding:0 .25em;bor
 .held__hinweis{position:absolute;right:.75rem;bottom:.5rem;font-size:.8125rem;margin:0}
 @media (min-width:48rem){.held__wege{grid-template-columns:repeat(3,1fr)}}
 /* Wortweises Einblenden (nur Stufe „stark“) */
-.wort{display:inline-block;opacity:0;transform:translateY(.4em);animation:wort-ein .7s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes wort-ein{to{opacity:1;transform:none}}
+.wort{display:inline-block;opacity:0;transform:translateY(.8em) rotate(2deg);filter:blur(6px);animation:wort-ein .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes wort-ein{to{opacity:1;transform:none;filter:none}}
 
 /* ---------- Abschnitte ---------- */
 .abschnitt{padding:4.5rem 0}
@@ -253,9 +253,28 @@ figure{margin:0}
 @media (min-width:64rem){.anrufleiste{display:none}}
 
 /* ---------- Scroll-Einblendungen (nur mit JS und erlaubter Bewegung) ---------- */
-.bewegung-dezent [data-einblenden],.bewegung-stark [data-einblenden]{opacity:0;transform:translateY(1.25rem);transition:opacity var(--dauer) ease,transform var(--dauer) ease}
-.bewegung-stark [data-einblenden]{transform:translateY(2.5rem) scale(.98)}
-[data-einblenden].sichtbar{opacity:1!important;transform:none!important}
+/* dezent: nur Überblenden, kein Weg */
+.bewegung-dezent [data-einblenden]{opacity:0;transition:opacity .5s ease}
+/* stark: gleitet abwechselnd von links/rechts ein, Unschärfe löst sich, leichte Skalierung */
+.bewegung-stark [data-einblenden]{opacity:0;transform:translate(var(--x,0),3rem) scale(.94);filter:blur(8px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1),filter 1s ease}
+[data-einblenden].sichtbar{opacity:1!important;transform:none!important;filter:none!important}
+
+/* stark: langsamer Kamera-Zoom auf dem Video (Eigenschaft „scale“ addiert sich zum Parallax-transform) */
+.bewegung-stark .held__hintergrund{animation:kamera 22s ease-in-out infinite alternate}
+@keyframes kamera{from{scale:1}to{scale:1.18}}
+/* stark: Kontaktknöpfe im Hero atmen leicht */
+.bewegung-stark .held__wege a{animation:atmen 3.2s ease-in-out infinite}
+.bewegung-stark .held__wege li:nth-child(2) a{animation-delay:.4s}.bewegung-stark .held__wege li:nth-child(3) a{animation-delay:.8s}
+@keyframes atmen{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 0 0 8px rgba(255,255,255,.14)}}
+/* stark: Überschriften unterstreichen sich beim Einblenden */
+.bewegung-stark h2[data-einblenden]::after{content:"";display:block;height:4px;width:0;background:var(--c-ziegel);margin-top:.4em;transition:width .9s .5s ease}
+.bewegung-stark h2[data-einblenden].sichtbar::after{width:3.5rem}
+
+/* Seitlich einfliegende Elemente dürfen keine horizontale Scrollleiste erzeugen (clip erzeugt keinen Scroll-Container, Sticky-Kopf bleibt intakt) */
+main{overflow-x:clip}
+
+/* Banner: Beschreibung der gewählten Stufe */
+.demo-banner__stufe{flex-basis:100%;font-size:.8125rem;color:#e3eaf2}
 
 /* ---------- Reduzierte Bewegung: alles aus ---------- */
 @media (prefers-reduced-motion:reduce){

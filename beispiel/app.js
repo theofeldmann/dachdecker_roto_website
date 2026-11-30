@@ -27,8 +27,15 @@
   const start = leseStufe() === 'dezent' ? 'dezent' : 'stark';
   schalter.forEach((r) => {
     r.checked = r.value === start;
-    r.addEventListener('change', () => { if (r.checked) { merkeStufe(r.value); setzeStufe(r.value); } });
+    r.addEventListener('change', () => { if (r.checked) { merkeStufe(r.value); setzeStufe(r.value); neuStarten(); } });
   });
+  const stufeText = document.querySelector('[data-stufe-text]');
+  const BESCHREIBUNG = {
+    dezent: 'Dezent: sanftes Einblenden, sonst ruhig.',
+    stark: 'Stark: Wort-Animation, Parallax, langsamer Kamera-Zoom, Elemente gleiten von den Seiten, Karten klappen auf.',
+    aus: 'Aus: Bewegung ist am Gerät reduziert.',
+  };
+  document.addEventListener('bewegung', (e) => { if (stufeText) stufeText.textContent = BESCHREIBUNG[e.detail]; });
   setzeStufe(start);
   const hinweisReduziert = document.querySelector('[data-hinweis-reduziert]');
   const pruefeReduziert = () => {
@@ -86,27 +93,32 @@
     rafAktiv = false;
     if (!video) return;
     const y = window.scrollY;
-    video.style.transform = stark() && y < window.innerHeight * 1.2 ? `translate3d(0, ${y * 0.3}px, 0)` : '';
+    video.style.transform = stark() && y < window.innerHeight * 1.2 ? `translate3d(0, ${y * 0.45}px, 0)` : '';
   }
   window.addEventListener('scroll', () => { if (!rafAktiv) { rafAktiv = true; requestAnimationFrame(parallax); } }, { passive: true });
   document.addEventListener('bewegung', parallax);
 
-  /* ---------- Überschrift wortweise (nur „stark“, nur beim ersten Laden) ---------- */
+  /* ---------- Überschrift wortweise (nur „stark“; läuft beim Laden und bei jedem Umschalten neu) ---------- */
   const h1 = document.querySelector('[data-woerter]');
-  if (h1 && stark()) {
-    const text = h1.textContent.trim();
-    h1.setAttribute('aria-label', text);
+  const h1Text = h1 ? h1.textContent.trim() : '';
+  function ueberschrift() {
+    if (!h1) return;
+    h1.textContent = h1Text;
+    h1.removeAttribute('aria-label');
+    if (!stark()) return;
+    h1.setAttribute('aria-label', h1Text);
     h1.textContent = '';
-    text.split(/\s+/).forEach((w, i) => {
+    h1Text.split(/\s+/).forEach((w, i) => {
       const s = document.createElement('span');
       s.className = 'wort'; s.setAttribute('aria-hidden', 'true');
-      s.style.animationDelay = `${0.08 * i + 0.15}s`;
+      s.style.animationDelay = `${0.12 * i + 0.2}s`;
       s.textContent = w;
       h1.append(s, ' ');
     });
   }
+  ueberschrift();
 
-  /* ---------- Scroll-Einblendungen ---------- */
+  /* ---------- Scroll-Einblendungen (stark: gleiten abwechselnd von links/rechts, dezent: nur Überblenden) ---------- */
   const einblend = document.querySelectorAll('[data-einblenden]');
   const io = new IntersectionObserver((eintraege) => {
     eintraege.forEach((e) => {
@@ -114,7 +126,25 @@
       if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('sichtbar'); io.unobserve(e.target); }
     });
   }, { rootMargin: '0px 0px -8% 0px' });
-  einblend.forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 0.08}s`; io.observe(el); });
+  function einblendenNeu() {
+    einblend.forEach((el, i) => {
+      io.unobserve(el);
+      el.classList.remove('sichtbar');
+      el.style.setProperty('--x', i % 2 ? '4rem' : '-4rem');
+      el.style.transitionDelay = `${(i % 3) * 0.12}s`;
+      void el.offsetWidth;                       // Neustart der Transition erzwingen
+      io.observe(el);
+    });
+  }
+  einblendenNeu();
+
+  /* Beim Umschalten: nach oben springen und alles sichtbar neu aufbauen */
+  function neuStarten() {
+    window.scrollTo(0, 0);
+    ueberschrift();
+    einblendenNeu();
+    parallax();
+  }
 
   /* ---------- Dachform-Auswahl: ARIA-Tabs mit Pfeiltasten ---------- */
   const tabs = [...document.querySelectorAll('.dachform[role="tab"]')];
