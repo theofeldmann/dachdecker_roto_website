@@ -1,0 +1,217 @@
+/* ==========================================================================
+   BEISPIEL-WEBSITE Dachdeckerei DAVIDACH – Interaktion (eigenes Vanilla-JS, keine Fremdskripte)
+   Grundsatz: Die Seite funktioniert vollständig ohne JavaScript („no-js“).
+   Bewegungsstufen: „dezent“ | „stark“ | „aus“ (automatisch bei prefers-reduced-motion).
+   ========================================================================== */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  root.classList.remove('no-js');
+  root.classList.add('js');
+
+  const reduziert = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- Bewegungsstufe (Demo-Schalter, Auswahl wird lokal gemerkt) ---------- */
+  const SPEICHER = 'davidach-demo-bewegung';
+  const leseStufe = () => { try { return localStorage.getItem(SPEICHER); } catch { return null; } };
+  const merkeStufe = (w) => { try { localStorage.setItem(SPEICHER, w); } catch { /* privat/blockiert: egal */ } };
+
+  function setzeStufe(gewuenscht) {
+    const stufe = reduziert.matches ? 'aus' : gewuenscht;
+    root.classList.remove('bewegung-dezent', 'bewegung-stark', 'bewegung-aus');
+    root.classList.add('bewegung-' + stufe);
+    root.dataset.bewegung = stufe;
+    document.dispatchEvent(new CustomEvent('bewegung', { detail: stufe }));
+  }
+  const schalter = document.querySelectorAll('input[name="bewegung"]');
+  const start = leseStufe() === 'dezent' ? 'dezent' : 'stark';
+  schalter.forEach((r) => {
+    r.checked = r.value === start;
+    r.addEventListener('change', () => { if (r.checked) { merkeStufe(r.value); setzeStufe(r.value); } });
+  });
+  setzeStufe(start);
+  reduziert.addEventListener?.('change', () => setzeStufe(leseStufe() || 'stark'));
+  const stark = () => root.dataset.bewegung === 'stark';
+  const bewegt = () => root.dataset.bewegung !== 'aus';
+
+  /* ---------- Menü: eine Liste, mobil per Schalter ---------- */
+  const menuKnopf = document.querySelector('.menu-schalter');
+  const nav = document.getElementById('hauptnav');
+  if (menuKnopf && nav) {
+    const zu = () => { nav.classList.remove('offen'); menuKnopf.setAttribute('aria-expanded', 'false'); };
+    menuKnopf.addEventListener('click', () => {
+      const offen = nav.classList.toggle('offen');
+      menuKnopf.setAttribute('aria-expanded', String(offen));
+    });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) zu(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('offen')) { zu(); menuKnopf.focus(); } });
+  }
+
+  /* ---------- Hintergrundvideo (wie Vorlage) + Pause außerhalb des Sichtbereichs ---------- */
+  const video = document.querySelector('[data-hintergrundvideo]');
+  const vSteuer = document.querySelector('[data-video-steuerung]');
+  if (video && vSteuer) {
+    let vomNutzerPausiert = false;
+    const beschriften = () => { vSteuer.textContent = video.paused ? 'Video abspielen' : 'Video anhalten'; };
+    vSteuer.addEventListener('click', () => {
+      if (video.paused) { vomNutzerPausiert = false; video.play().catch(() => {}); }
+      else { vomNutzerPausiert = true; video.pause(); }
+    });
+    ['play', 'pause', 'ended'].forEach((ev) => video.addEventListener(ev, beschriften));
+    vSteuer.hidden = false; beschriften();
+    if (!reduziert.matches) video.play().catch(() => {});
+    else vomNutzerPausiert = true;
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) video.pause();
+      else if (!vomNutzerPausiert) video.play().catch(() => {});
+    }).observe(video);
+  }
+
+  /* ---------- Parallax im Hero (nur „stark“) ---------- */
+  let rafAktiv = false;
+  function parallax() {
+    rafAktiv = false;
+    if (!video) return;
+    const y = window.scrollY;
+    video.style.transform = stark() && y < window.innerHeight * 1.2 ? `translate3d(0, ${y * 0.3}px, 0)` : '';
+  }
+  window.addEventListener('scroll', () => { if (!rafAktiv) { rafAktiv = true; requestAnimationFrame(parallax); } }, { passive: true });
+  document.addEventListener('bewegung', parallax);
+
+  /* ---------- Überschrift wortweise (nur „stark“, nur beim ersten Laden) ---------- */
+  const h1 = document.querySelector('[data-woerter]');
+  if (h1 && stark()) {
+    const text = h1.textContent.trim();
+    h1.setAttribute('aria-label', text);
+    h1.textContent = '';
+    text.split(/\s+/).forEach((w, i) => {
+      const s = document.createElement('span');
+      s.className = 'wort'; s.setAttribute('aria-hidden', 'true');
+      s.style.animationDelay = `${0.08 * i + 0.15}s`;
+      s.textContent = w;
+      h1.append(s, ' ');
+    });
+  }
+
+  /* ---------- Scroll-Einblendungen ---------- */
+  const einblend = document.querySelectorAll('[data-einblenden]');
+  const io = new IntersectionObserver((eintraege) => {
+    eintraege.forEach((e) => {
+      // sichtbar machen, wenn im Bild ODER bereits überscrollt (schnelles Springen, Anker-Links)
+      if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('sichtbar'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  einblend.forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 0.08}s`; io.observe(el); });
+
+  /* ---------- Dachform-Auswahl: ARIA-Tabs mit Pfeiltasten ---------- */
+  const tabs = [...document.querySelectorAll('.dachform[role="tab"]')];
+  function waehle(tab, fokus) {
+    tabs.forEach((t) => {
+      const an = t === tab;
+      t.setAttribute('aria-selected', String(an));
+      t.tabIndex = an ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !an;
+    });
+    if (fokus) tab.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => waehle(t, false));
+    t.addEventListener('keydown', (e) => {
+      const n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (n) { e.preventDefault(); waehle(tabs[(i + n + tabs.length) % tabs.length], true); }
+      if (e.key === 'Home') { e.preventDefault(); waehle(tabs[0], true); }
+      if (e.key === 'End') { e.preventDefault(); waehle(tabs[tabs.length - 1], true); }
+    });
+  });
+  if (tabs.length) waehle(tabs[0], false);
+
+  /* ---------- Ablauf: Linie folgt dem Scrollen ---------- */
+  const ablauf = document.querySelector('.ablauf');
+  if (ablauf) {
+    const schritte = [...ablauf.children];
+    const aktualisieren = () => {
+      if (!bewegt()) { ablauf.style.setProperty('--fortschritt', 1); schritte.forEach((s) => s.classList.add('aktiv')); return; }
+      const r = ablauf.getBoundingClientRect();
+      const mitte = window.innerHeight * 0.6;
+      const p = Math.min(1, Math.max(0, (mitte - r.top) / r.height));
+      ablauf.style.setProperty('--fortschritt', p.toFixed(3));
+      schritte.forEach((s) => s.classList.toggle('aktiv', s.getBoundingClientRect().top < mitte));
+    };
+    window.addEventListener('scroll', () => requestAnimationFrame(aktualisieren), { passive: true });
+    document.addEventListener('bewegung', aktualisieren);
+    aktualisieren();
+  }
+
+  /* ---------- Vorher/Nachher-Regler ---------- */
+  document.querySelectorAll('.vergleich').forEach((v) => {
+    const regler = v.parentElement.querySelector('.vergleich__regler');
+    if (!regler) return;
+    const setze = () => v.style.setProperty('--pos', `${regler.value}%`);
+    regler.addEventListener('input', setze); setze();
+  });
+
+  /* ---------- Anfrage-Assistent (3 Schritte) ---------- */
+  const form = document.querySelector('.assistent');
+  if (form) {
+    const schrittEls = [...form.querySelectorAll('.schritt')];
+    const balken = form.querySelector('.assistent__fortschritt span');
+    const zurueck = form.querySelector('[data-zurueck]');
+    const weiter = form.querySelector('[data-weiter]');
+    const status = form.querySelector('[data-status]');
+    const fehler = form.querySelector('.fehler');
+    let aktuell = 0;
+
+    const zeige = (i, fokus = true) => {
+      aktuell = i;
+      schrittEls.forEach((s, k) => { s.hidden = k !== i; });
+      balken.style.width = `${((i + 1) / schrittEls.length) * 100}%`;
+      zurueck.hidden = i === 0;
+      weiter.hidden = i === schrittEls.length - 1;
+      status.textContent = `Schritt ${i + 1} von ${schrittEls.length}`;
+      fehler.textContent = '';
+      if (i === schrittEls.length - 1) zusammenfassen();
+      if (fokus) schrittEls[i].querySelector('legend').focus();
+    };
+    schrittEls.forEach((s) => s.querySelector('legend').setAttribute('tabindex', '-1'));
+
+    const pruefe = (i) => {
+      const s = schrittEls[i];
+      const gruppen = new Set([...s.querySelectorAll('input[type=radio][required]')].map((r) => r.name));
+      for (const g of gruppen) if (!s.querySelector(`input[name="${g}"]:checked`)) return 'Bitte wählen Sie eine Option aus.';
+      for (const f of s.querySelectorAll('input:not([type=radio]),textarea')) {
+        if (!f.checkValidity()) { f.focus(); return `Bitte füllen Sie „${f.labels[0].firstChild.textContent.trim()}“ aus.`; }
+      }
+      return '';
+    };
+    weiter.addEventListener('click', () => {
+      const msg = pruefe(aktuell);
+      if (msg) { fehler.textContent = msg; return; }
+      zeige(aktuell + 1);
+    });
+    zurueck.addEventListener('click', () => zeige(aktuell - 1));
+
+    const wert = (n) => form.querySelector(`[name="${n}"]:checked`)?.value || form.querySelector(`[name="${n}"]`)?.value || '';
+    function zusammenfassen() {
+      const daten = {
+        Dach: wert('dach'), Anliegen: wert('anliegen'),
+        Name: wert('name'), Erreichbar: wert('erreichbar'), Nachricht: wert('nachricht') || '–',
+      };
+      const dl = form.querySelector('.zusammenfassung');
+      dl.replaceChildren();
+      Object.entries(daten).forEach(([k, v]) => {
+        const dt = document.createElement('dt'); dt.textContent = k;
+        const dd = document.createElement('dd'); dd.textContent = v;
+        dl.append(dt, dd);
+      });
+      const text = `Anfrage über davidach.de\n${Object.entries(daten).map(([k, v]) => `${k}: ${v}`).join('\n')}`;
+      form.querySelector('[data-whatsapp]').href = `https://wa.me/4915750166677?text=${encodeURIComponent(text)}`;
+      form.querySelector('[data-mail]').href = `mailto:info@davidach.de?subject=${encodeURIComponent('Anfrage ' + daten.Anliegen)}&body=${encodeURIComponent(text)}`;
+    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();                       // Demo: es wird nichts übertragen
+      for (let i = 0; i < schrittEls.length; i++) { const m = pruefe(i); if (m) { zeige(i); fehler.textContent = m; return; } }
+      const ok = form.querySelector('.erfolg'); ok.hidden = false; ok.focus();
+    });
+    zeige(0, false);
+  }
+})();
