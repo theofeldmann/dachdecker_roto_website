@@ -1,0 +1,17 @@
+# Secrets – niemals committen
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.htpasswd
+
+# Abhängigkeiten und Build
+node_modules/
+dist/
+.cache/
+
+# Reports und Systemdateien
+lighthouse-reports/
+.DS_Store
+Thumbs.db

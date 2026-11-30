@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Konzept B – Fränkischer Sandstein · Entwurf</title>
+<!--
+  KONZEPT B – „Fränkischer Sandstein“ (warmes Editorial / regionale Handwerkstradition)
+  ENTWURF – kein Produktionscode. Alle Bilder sind Platzhalter, alle Inhalte vom Betrieb zu bestätigen.
+-->
+<style>
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --sand:#F5EEE4; --surface:#EBDFCF; --text:#2A1C15; --muted:#5E4A3E; --line:#D8C7B2;
+  --ziegel:#9B3A20; --ziegel-dark:#7C2D18; --ocker:#B8862F;
+  --head:"Fraunces",Georgia,serif; --body:"Source Sans 3",system-ui,sans-serif;
+  --gutter:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--text);font:400 1.125rem/1.65 var(--body);padding-bottom:80px}
+a{color:var(--ziegel)}
+:focus-visible{outline:3px solid var(--ziegel);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gutter)}
+.draft{background:var(--ziegel);color:#fff;font-size:.875rem;text-align:center;padding:6px var(--gutter)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:8px;background:#fff;padding:8px;z-index:10}
+/* Masthead: zentriert, wie ein Zeitungskopf */
+header{text-align:center;padding:28px 0 0}
+.brand{font:600 clamp(1.8rem,4vw,2.6rem)/1 var(--head);color:var(--text);text-decoration:none;letter-spacing:.01em}
+.tag{display:block;font:italic 400 1rem/1.4 var(--head);color:var(--muted);margin-top:6px}
+nav{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:22px}
+nav ul{list-style:none;margin:0 auto;padding:0;display:flex;justify-content:center;gap:34px}
+nav a{display:block;padding:14px 0;color:var(--text);text-decoration:none;font-weight:600;font-size:1rem}
+nav a:hover{color:var(--ziegel)}
+details.mnav{display:none;padding:10px 0}
+details.mnav summary{cursor:pointer;font-weight:600;list-style:none}
+details.mnav ul{flex-direction:column;gap:0;text-align:left}
+details.mnav a{border-top:1px solid var(--line);padding:12px var(--gutter)}
+/* Hero: großes Bild, Text als „Karte“ darüber */
+.hero{position:relative;margin-top:32px}
+.photo{position:relative;background:var(--surface);min-height:400px;overflow:hidden}
+.photo svg{position:absolute;inset:0;width:100%;height:100%}
+.photo .lbl{position:absolute;right:12px;top:12px;font-size:.8125rem;background:var(--sand);color:var(--muted);padding:4px 10px}
+.card{position:relative;background:var(--sand);max-width:760px;margin:-200px 0 0 48px;padding:36px 44px 40px;box-shadow:0 1px 0 var(--line)}
+.kicker{font:600 .875rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ziegel);margin:0 0 16px}
+h1{font:600 clamp(2.1rem,4.4vw,3.2rem)/1.08 var(--head);margin:0 0 18px;letter-spacing:-.01em}
+h1 em{font-weight:400;color:var(--ziegel)}
+.lead{margin:0;color:var(--muted);font-size:1.1875rem}
+/* Kontakt-Trio: drei gleich große Ziegel-Kacheln */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0 0}
+.trio a{display:block;background:var(--ziegel);color:#fff;text-decoration:none;padding:20px 22px;border-radius:2px;min-height:96px}
+.trio a:hover{background:var(--ziegel-dark)}
+.trio b{display:block;font:600 1.375rem/1.2 var(--head)}
+.trio span{font-size:1rem;opacity:.95}
+/* Ziegel-Ornament */
+.tiles{height:28px;margin:72px 0 0;background:
+  radial-gradient(circle at 14px 0,transparent 13px,var(--line) 14px,var(--line) 15px,transparent 16px) 0 0/28px 28px repeat-x}
+section{padding:56px 0 0}
+h2{font:600 clamp(1.8rem,3.4vw,2.6rem)/1.15 var(--head);margin:0 0 8px;text-align:center}
+.sub{font:italic 400 1.125rem/1.5 var(--head);color:var(--muted);text-align:center;margin:0 auto 40px;max-width:36em}
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.svc{border-top:1px solid var(--line);padding:24px 0}
+.svc h3{font:600 1.5rem/1.2 var(--head);margin:0 0 6px}
+.svc p{margin:0;color:var(--muted)}
+.svc a{font-weight:600}
+.svc.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.svc .mini{background:var(--surface);min-height:200px;display:flex;align-items:flex-end;padding:10px;font-size:.8125rem;color:var(--muted)}
+.quote{max-width:760px;margin:0 auto;text-align:center;font:400 clamp(1.4rem,2.6vw,1.9rem)/1.4 var(--head)}
+.quote small{display:block;font:600 .9375rem/1.4 var(--body);color:var(--muted);margin-top:14px}
+.refs{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px}
+.refs figure{margin:0}
+.refs .img{background:var(--surface);min-height:260px;display:flex;align-items:flex-end;padding:10px;font-size:.8125rem;color:var(--muted)}
+.refs figcaption{padding-top:12px}
+.refs figcaption b{font:600 1.1875rem/1.3 var(--head);display:block}
+.refs figcaption span{color:var(--muted);font-size:.9375rem}
+.contact{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;background:var(--surface);padding:48px}
+.contact h2{text-align:left}
+address{font-style:normal}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:1rem;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:12px 14px;border:1px solid var(--muted);border-radius:2px;background:var(--sand);color:var(--text)}
+.btn{background:var(--ziegel);color:#fff;border:0;padding:14px 26px;font:600 1.0625rem/1 var(--body);border-radius:2px;cursor:pointer;justify-self:start}
+.btn:hover{background:var(--ziegel-dark)}
+.note{font-size:.9375rem;color:var(--muted);margin:0}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:40px}
+.logos span{border:1px dashed var(--muted);padding:10px 16px;font-size:.875rem;color:var(--muted)}
+footer{margin-top:80px;background:var(--text);color:var(--sand);padding:36px 0;text-align:center;font-size:1rem}
+footer a{color:var(--sand)}
+.sticky{position:fixed;left:0;right:0;bottom:0;display:none;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px;background:var(--sand);border-top:1px solid var(--line);z-index:5}
+.sticky a{background:var(--ziegel);color:#fff;text-decoration:none;text-align:center;font-weight:600;padding:14px 4px;border-radius:2px;font-size:.9375rem}
+@media (max-width:860px){
+  nav ul.desk{display:none} details.mnav{display:block}
+  .photo{min-height:300px}
+  .card{margin:-60px 12px 0;padding:24px 20px}
+  .trio{grid-template-columns:1fr}
+  .services,.svc.wide,.refs,.contact{grid-template-columns:1fr;gap:20px}
+  .contact{padding:28px 20px}
+  .sticky{display:grid}
+}
+@media (min-width:861px){body{padding-bottom:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div class="draft">Konzept B · Entwurf mit Platzhaltern – Inhalte vom Betrieb zu bestätigen</div>
+<header>
+  <a class="brand" href="#">Dachdeckerei Davidach</a>
+  <span class="tag">Meisterbetrieb für Nürnberg und Mittelfranken</span>
+  <nav aria-label="Hauptmenü">
+    <ul class="desk"><li><a href="#leistungen">Leistungen</a></li><li><a href="#referenzen">Referenzen</a></li><li><a href="#">Zertifikate</a></li><li><a href="#">Dachfenster-Konfigurator</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+    <details class="mnav"><summary>Menü öffnen</summary><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#referenzen">Referenzen</a></li><li><a href="#">Zertifikate</a></li><li><a href="#">Dachfenster-Konfigurator</a></li><li><a href="#kontakt">Kontakt</a></li></ul></details>
+  </nav>
+</header>
+<main id="main">
+  <div class="wrap hero">
+    <div class="photo" role="img" aria-label="Platzhalter: Dachlandschaft mit Tonziegeln im warmen Abendlicht">
+      <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><pattern id="z" width="36" height="22" patternUnits="userSpaceOnUse"><path d="M0 22 Q18 2 36 22" fill="none" stroke="#D8C7B2" stroke-width="2"/></pattern></defs>
+        <path d="M0 520 L0 300 L380 80 L760 300 L760 520Z" fill="url(#z)"/><path d="M640 520 L640 360 L920 170 L1200 360 L1200 520Z" fill="url(#z)" opacity=".7"/>
+      </svg>
+      <span class="lbl">Foto folgt · Tondach, eigenes Projekt</span>
+    </div>
+    <div class="card">
+      <p class="kicker">Dachdecker-Meisterbetrieb</p>
+      <h1>Gutes Handwerk <em>unter</em> fränkischem Himmel.</h1>
+      <p class="lead">Steildach, Flachdach, Dachausbau und Reparatur – vom Meisterbetrieb, mit eigenem Gerüst.</p>
+      <div class="trio" aria-label="Kontaktwege">
+      <a href="tel:+4991166480588"><b>Anrufen</b><span>0911 66 480 588</span></a>
+      <a href="https://wa.me/4915750166677"><b>WhatsApp</b><span>0157 501 666 77</span></a>
+      <a href="#kontakt"><b>Anfrage</b><span>Zum Formular</span></a>
+    </div>
+    </div>
+  </div>
+  <div class="tiles" aria-hidden="true"></div>
+
+  <section id="leistungen"><div class="wrap">
+    <h2>Was wir für Ihr Dach tun</h2>
+    <p class="sub">Vom ersten Ziegel bis zur letzten Rinne – aus einer Hand.</p>
+    <div class="services">
+      <div class="svc wide"><div><h3>Steildach</h3><p>Neueindeckung und Umdeckung mit Tonziegel, Betondachstein, Schiefer oder Metall. Dazu Dachfenster, Gauben und Spenglerarbeiten. <a href="#">Mehr erfahren</a></p></div><div class="mini" role="img" aria-label="Platzhalter Steildach-Detail">Foto folgt</div></div>
+      <div class="svc"><h3>Flachdach</h3><p>Dichte Flächen mit Bitumen, Kunststoffbahnen oder Flüssigkunststoff – auch Garagen und Balkone. <a href="#">Mehr</a></p></div>
+      <div class="svc"><h3>Dach-Innenausbau</h3><p>Aus dem Speicher wird Wohnraum: Prüfung, Dämmung, Trockenbau. <a href="#">Mehr</a></p></div>
+      <div class="svc"><h3>Reparatur &amp; Wartung</h3><p>Regelmäßige Inspektion, damit aus kleinen Schäden keine großen werden. <a href="#">Mehr</a></p></div>
+      <div class="svc"><h3>Eigenes Gerüst</h3><p>Wir stellen das passende Gerüst selbst – ohne Wartezeit auf Dritte. <a href="#">Mehr</a></p></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <p class="quote">Pünktliche Abläufe, klare Absprachen und eine saubere Baustelle gehören bei uns zum Handwerk.<small>Unser Anspruch · [Leitsatz vom Betrieb zu bestätigen]</small></p>
+  </div></section>
+
+  <section id="referenzen"><div class="wrap">
+    <h2>Aus unserer Arbeit</h2>
+    <p class="sub">Konkrete Projekte folgen, sobald der Betrieb Fotos und Angaben freigibt.</p>
+    <div class="refs">
+      <figure><div class="img" role="img" aria-label="Platzhalter Referenzfoto">Foto folgt</div><figcaption><b>Neueindeckung Satteldach</b><span>Nürnberg-[Stadtteil] · [Zeitraum]</span></figcaption></figure>
+      <figure><div class="img" role="img" aria-label="Platzhalter Referenzfoto">Foto folgt</div><figcaption><b>Flachdach Garage</b><span>[Ort] · [Zeitraum]</span></figcaption></figure>
+      <figure><div class="img" role="img" aria-label="Platzhalter Referenzfoto">Foto folgt</div><figcaption><b>Ausbau Dachgeschoss</b><span>[Ort] · [Zeitraum]</span></figcaption></figure>
+    </div>
+  </div></section>
+
+  <section id="kontakt"><div class="wrap">
+    <div class="contact">
+      <div><h2>Erzählen Sie uns von Ihrem Dach</h2><address><b>Dachdeckerei DAVIDACH e.K.</b><br>Julius-Loßmann-Str. 22a, 90469 Nürnberg<br><a href="tel:+4991166480588">0911 66 480 588</a> · <a href="https://wa.me/4915750166677">WhatsApp</a><br><a href="mailto:info@davidach.de">info@davidach.de</a></address></div>
+      <form action="#kontakt" aria-describedby="fnote">
+        <label>Name <input name="name" autocomplete="name" required></label>
+        <label>Telefon oder E-Mail <input name="kontakt" required></label>
+        <label>Worum geht es? <select name="leistung"><option>Steildach</option><option>Flachdach</option><option>Dach-Innenausbau</option><option>Reparatur / Wartung</option><option>Sonstiges</option></select></label>
+        <label>Nachricht <textarea name="nachricht" rows="4"></textarea></label>
+        <p class="note" id="fnote">Entwurf: Formular sendet nichts. Mehr zur Datenverarbeitung in der <a href="#">Datenschutzerklärung</a>.</p>
+        <button class="btn" type="submit">Anfrage senden</button>
+      </form>
+    </div>
+    <div class="logos" aria-label="Partner und Mitgliedschaften (Platzhalter)"><span>Logo Innung – Freigabe ausstehend</span><span>Logo VELUX – Freigabe ausstehend</span><span>Weitere Siegel – Freigabe ausstehend</span></div>
+  </div></section>
+</main>
+<footer><p>© Dachdeckerei DAVIDACH e.K. · <a href="#">Impressum</a> · <a href="#">Datenschutz</a></p></footer>
+<div class="sticky" aria-label="Schnellkontakt"><a href="tel:+4991166480588">Anrufen</a><a href="https://wa.me/4915750166677">WhatsApp</a><a href="#kontakt">Anfrage</a></div>
+</body>
+</html>
