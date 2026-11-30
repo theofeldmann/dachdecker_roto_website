@@ -62,8 +62,9 @@ Abweichungen nur nach vorheriger Rücksprache mit dem Auftraggeber (Repo-Inhaber
 - **2026-11-30 – Vorher/Nachher:** Der Pfeil-Griff im Bild muss sich direkt ziehen lassen (Maus, Touch, Stift,
   Tastatur). Kein separater Regler unter dem Bild.
 - **2026-11-30 – Startseite nur Schrift:** Im oberen Bereich (Hero) der Startseite keine Knöpfe: nur Überschrift, Text
-  und unterstrichene Textlinks (Telefon, WhatsApp, Anfrage). Auch kein Video-Knopf im Hero; die Videosteuerung ist ein
-  kleiner Textlink im Fuß (WCAG 2.2.2). Im Kopf ebenfalls nur Textlinks. Offen: feste mobile Kontaktleiste.
+  und unterstrichene Textlinks (Telefon, WhatsApp, Anfrage). Die Videosteuerung (WCAG 2.2.2) ist nur ein ganz kleiner
+  Textlink „Video anhalten“ unten rechts im Hero (nicht in der Mitte, kein Knopf-Aussehen, Trefferfläche ~44 px).
+  Im Kopf ebenfalls nur Textlinks. Offen: feste mobile Kontaktleiste.
 
 ## Merkposten für die Umsetzung (aus den Reviews der Konzepte)
 - Menü nur einmal im DOM (eine Liste, mobil per `<details>` bzw. JS-Umschalter).

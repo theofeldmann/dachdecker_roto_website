@@ -1,0 +1,8 @@
+# Beispiel für Cloudflare Pages (Datei heißt dort "_headers"). Nur für die geschützte Vorschau gedacht.
+# Vor dem Livegang auf der echten Domain prüfen; HSTS erst auf der Live-Domain ergänzen.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  X-Robots-Tag: noindex, nofollow

@@ -1,7 +1,7 @@
 # Beispiel-Website (Demo) – Dachdeckerei DAVIDACH
 
 > **Demo, kein Produktionscode, nicht öffentlich hosten.** Zeigt die Gestaltung nach der Vorlage
-> „Elektrobetrieb_Webentwurf“ mit interaktiven Elementen, damit der Auftraggeber die Animationsstufe wählen kann.
+> „Elektrobetrieb_Webentwurf“ mit interaktiven Elementen, mit ruhiger Animation (nur „dezent“).
 
 ## Ansehen
 Wegen Video und Schriften über einen lokalen Webserver öffnen (nicht per Doppelklick):
@@ -16,7 +16,7 @@ Es gibt nur eine ruhige Animationsstufe („dezent“). Kein Umschalter, nichts 
 | Element | Verhalten |
 |---|---|
 | Hero | nur Schrift: Überschrift, Text, unterstrichene Textlinks (Telefon, WhatsApp, Anfrage); kein Knopf |
-| Hintergrundvideo | läuft ruhig und pausiert außerhalb des Sichtbereichs; Steuerung als kleiner Textlink im Fuß |
+| Hintergrundvideo | läuft ruhig und pausiert außerhalb des Sichtbereichs; Steuerung als kleiner Textlink unten rechts im Hero |
 | Inhalte beim Scrollen | blenden sanft ein |
 | Dachform-Auswahl | Tabs, auch per Pfeiltasten |
 | Leistungskarten | Details immer sichtbar |
@@ -26,6 +26,11 @@ Es gibt nur eine ruhige Animationsstufe („dezent“). Kein Umschalter, nichts 
 
 **Immer:** Bei „Bewegung reduzieren“ im Betriebssystem sind alle Animationen aus und das Video steht.
 Ohne JavaScript ist alles sichtbar und bedienbar (Assistent als normales Formular, alle Dachformen untereinander).
+
+## Sicherheit
+`_headers` enthält Beispiel-Header für die geschützte Vorschau (Cloudflare Pages): strenge CSP (`script-src 'self'`,
+kein Inline-Skript, `form-action 'none'`), `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `noindex`.
+Die Seite wurde mit dieser CSP getestet (keine Verstöße). HSTS erst auf der Live-Domain ergänzen.
 
 ## Geprüft (Playwright, Chromium)
 Kein horizontales Scrollen bei 320/390/768/1024/1440 px · kein Fokus von Kopf oder Leiste verdeckt ·

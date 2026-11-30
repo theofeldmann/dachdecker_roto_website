@@ -134,17 +134,36 @@
       griff.setAttribute('aria-valuetext', `${Math.round(pos)} Prozent vorher sichtbar`);
     };
     const ausPunkt = (x) => { const r = v.getBoundingClientRect(); setze(((x - r.left) / r.width) * 100); };
-    v.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
+    // Maus: Fokus soll am Griff bleiben (kein Fokusverlust und keine Textauswahl beim Klick ins Bild)
+    v.addEventListener('mousedown', (e) => e.preventDefault());
+    const starte = (e) => {
       zieht = true;
+      wartet = false;
       v.setPointerCapture(e.pointerId);
       v.classList.add('zieht');
       griff.focus({ preventScroll: true });
       ausPunkt(e.clientX);
+    };
+    let wartet = false;      // Touch/Stift: erst ab ~8 px waagerechter Bewegung ziehen, damit senkrechtes Wischen die Seite scrollt
+    let startX = 0;
+    let startY = 0;
+    v.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse') { if (e.button === 0) starte(e); return; }
+      wartet = true; startX = e.clientX; startY = e.clientY;
     });
-    v.addEventListener('pointermove', (e) => { if (zieht) ausPunkt(e.clientX); });
-    const ende = () => { zieht = false; v.classList.remove('zieht'); };
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => v.addEventListener(ev, ende));
+    v.addEventListener('pointermove', (e) => {
+      if (zieht) { ausPunkt(e.clientX); return; }
+      if (wartet && Math.abs(e.clientX - startX) > 8 && Math.abs(e.clientX - startX) > Math.abs(e.clientY - startY)) starte(e);
+    });
+    v.addEventListener('pointerup', (e) => {
+      if (wartet && !zieht) { ausPunkt(e.clientX); griff.focus({ preventScroll: true }); }   // Tippen springt zur Stelle
+      wartet = false;
+    });
+    const ende = () => { zieht = false; wartet = false; v.classList.remove('zieht'); };
+    ['pointerup', 'pointercancel'].forEach((ev) => v.addEventListener(ev, ende));
+    // Touch: Beim späten setPointerCapture meldet der Browser den Verlust der impliziten Erfassung am Kindelement
+    // (Event sprudelt nach oben). Nur das Ende der Erfassung am Container selbst beendet das Ziehen.
+    v.addEventListener('lostpointercapture', (e) => { if (e.target === v) ende(); });
     griff.addEventListener('keydown', (e) => {
       const schritt = e.shiftKey ? 10 : 5;
       const ziel = { ArrowLeft: pos - schritt, ArrowDown: pos - schritt, ArrowRight: pos + schritt, ArrowUp: pos + schritt, Home: 0, End: 100 }[e.key];
