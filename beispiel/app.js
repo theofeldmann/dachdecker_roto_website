@@ -1,7 +1,7 @@
 /* ==========================================================================
    BEISPIEL-WEBSITE Dachdeckerei DAVIDACH – Interaktion (eigenes Vanilla-JS, keine Fremdskripte)
    Grundsatz: Die Seite funktioniert vollständig ohne JavaScript („no-js“).
-   Bewegungsstufen: „dezent“ | „stark“ | „aus“ (automatisch bei prefers-reduced-motion).
+   Bewegung: eine ruhige Stufe („dezent“); bei prefers-reduced-motion „aus“. Es wird nichts im Browser gespeichert.
    ========================================================================== */
 (() => {
   'use strict';
@@ -11,44 +11,19 @@
 
   const reduziert = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* ---------- Bewegungsstufe (Demo-Schalter, Auswahl wird lokal gemerkt) ---------- */
-  const SPEICHER = 'davidach-demo-bewegung';
-  const leseStufe = () => { try { return localStorage.getItem(SPEICHER); } catch { return null; } };
-  const merkeStufe = (w) => { try { localStorage.setItem(SPEICHER, w); } catch { /* privat/blockiert: egal */ } };
-
-  function setzeStufe(gewuenscht) {
-    const stufe = reduziert.matches ? 'aus' : gewuenscht;
-    root.classList.remove('bewegung-dezent', 'bewegung-stark', 'bewegung-aus');
+  /* ---------- Bewegung: ruhig („dezent“), bei reduzierter Bewegung „aus“ ---------- */
+  const setzeBewegung = () => {
+    const stufe = reduziert.matches ? 'aus' : 'dezent';
+    root.classList.remove('bewegung-dezent', 'bewegung-aus');
     root.classList.add('bewegung-' + stufe);
     root.dataset.bewegung = stufe;
-    document.dispatchEvent(new CustomEvent('bewegung', { detail: stufe }));
-  }
-  const schalter = document.querySelectorAll('input[name="bewegung"]');
-  const start = leseStufe() === 'dezent' ? 'dezent' : 'stark';
-  schalter.forEach((r) => {
-    r.checked = r.value === start;
-    r.addEventListener('change', () => { if (r.checked) { merkeStufe(r.value); setzeStufe(r.value); neuStarten(); } });
-  });
-  const stufeText = document.querySelector('[data-stufe-text]');
-  const BESCHREIBUNG = {
-    dezent: 'Dezent: sanftes Einblenden, sonst ruhig.',
-    stark: 'Stark: Wort-Animation, Parallax, langsamer Kamera-Zoom, Elemente gleiten von den Seiten, Karten klappen auf.',
-    aus: 'Aus: Bewegung ist am Gerät reduziert.',
   };
-  document.addEventListener('bewegung', (e) => { if (stufeText) stufeText.textContent = BESCHREIBUNG[e.detail]; });
-  setzeStufe(start);
-  const hinweisReduziert = document.querySelector('[data-hinweis-reduziert]');
-  const pruefeReduziert = () => {
-    if (hinweisReduziert) hinweisReduziert.hidden = !reduziert.matches;
-    schalter.forEach((r) => { r.disabled = reduziert.matches; });
-  };
-  pruefeReduziert();
+  setzeBewegung();
   reduziert.addEventListener?.('change', () => {
-    setzeStufe(leseStufe() || 'stark'); pruefeReduziert();
+    setzeBewegung();
     const v = document.querySelector('[data-hintergrundvideo]');
     if (reduziert.matches && v && !v.paused) v.pause();
   });
-  const stark = () => root.dataset.bewegung === 'stark';
   const bewegt = () => root.dataset.bewegung !== 'aus';
 
   /* ---------- Menü: eine Liste, mobil per Schalter ---------- */
@@ -67,58 +42,29 @@
     nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget) && e.relatedTarget !== menuKnopf) zu(); });
   }
 
-  /* ---------- Hintergrundvideo (wie Vorlage) + Pause außerhalb des Sichtbereichs ---------- */
+  /* ---------- Hintergrundvideo: läuft ruhig im Hintergrund, Steuerung als kleiner Textlink im Fuß ---------- */
   const video = document.querySelector('[data-hintergrundvideo]');
   const vSteuer = document.querySelector('[data-video-steuerung]');
-  if (video && vSteuer) {
-    let vomNutzerPausiert = false;
-    const beschriften = () => { vSteuer.textContent = video.paused ? 'Video abspielen' : 'Video anhalten'; };
-    vSteuer.addEventListener('click', () => {
-      if (video.paused) { vomNutzerPausiert = false; video.play().catch(() => {}); }
-      else { vomNutzerPausiert = true; video.pause(); }
-    });
+  if (video) {
+    let vomNutzerPausiert = reduziert.matches;
+    const beschriften = () => { if (vSteuer) vSteuer.textContent = video.paused ? 'Hintergrundvideo abspielen' : 'Hintergrundvideo anhalten'; };
+    if (vSteuer) {
+      vSteuer.addEventListener('click', () => {
+        if (video.paused) { vomNutzerPausiert = false; video.play().catch(() => {}); }
+        else { vomNutzerPausiert = true; video.pause(); }
+      });
+      vSteuer.hidden = false;
+    }
     ['play', 'pause', 'ended'].forEach((ev) => video.addEventListener(ev, beschriften));
-    vSteuer.hidden = false; beschriften();
     if (!reduziert.matches) video.play().catch(() => {});
-    else vomNutzerPausiert = true;
+    beschriften();
     new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) video.pause();
       else if (!vomNutzerPausiert) video.play().catch(() => {});
     }).observe(video);
   }
 
-  /* ---------- Parallax im Hero (nur „stark“) ---------- */
-  let rafAktiv = false;
-  function parallax() {
-    rafAktiv = false;
-    if (!video) return;
-    const y = window.scrollY;
-    video.style.transform = stark() && y < window.innerHeight * 1.2 ? `translate3d(0, ${y * 0.45}px, 0)` : '';
-  }
-  window.addEventListener('scroll', () => { if (!rafAktiv) { rafAktiv = true; requestAnimationFrame(parallax); } }, { passive: true });
-  document.addEventListener('bewegung', parallax);
-
-  /* ---------- Überschrift wortweise (nur „stark“; läuft beim Laden und bei jedem Umschalten neu) ---------- */
-  const h1 = document.querySelector('[data-woerter]');
-  const h1Text = h1 ? h1.textContent.trim() : '';
-  function ueberschrift() {
-    if (!h1) return;
-    h1.textContent = h1Text;
-    h1.removeAttribute('aria-label');
-    if (!stark()) return;
-    h1.setAttribute('aria-label', h1Text);
-    h1.textContent = '';
-    h1Text.split(/\s+/).forEach((w, i) => {
-      const s = document.createElement('span');
-      s.className = 'wort'; s.setAttribute('aria-hidden', 'true');
-      s.style.animationDelay = `${0.12 * i + 0.2}s`;
-      s.textContent = w;
-      h1.append(s, ' ');
-    });
-  }
-  ueberschrift();
-
-  /* ---------- Scroll-Einblendungen (stark: gleiten abwechselnd von links/rechts, dezent: nur Überblenden) ---------- */
+  /* ---------- Scroll-Einblendungen (ruhiges Überblenden) ---------- */
   const einblend = document.querySelectorAll('[data-einblenden]');
   const io = new IntersectionObserver((eintraege) => {
     eintraege.forEach((e) => {
@@ -126,25 +72,7 @@
       if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('sichtbar'); io.unobserve(e.target); }
     });
   }, { rootMargin: '0px 0px -8% 0px' });
-  function einblendenNeu() {
-    einblend.forEach((el, i) => {
-      io.unobserve(el);
-      el.classList.remove('sichtbar');
-      el.style.setProperty('--x', i % 2 ? '4rem' : '-4rem');
-      el.style.transitionDelay = `${(i % 3) * 0.12}s`;
-      void el.offsetWidth;                       // Neustart der Transition erzwingen
-      io.observe(el);
-    });
-  }
-  einblendenNeu();
-
-  /* Beim Umschalten: nach oben springen und alles sichtbar neu aufbauen */
-  function neuStarten() {
-    window.scrollTo(0, 0);
-    ueberschrift();
-    einblendenNeu();
-    parallax();
-  }
+  einblend.forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 0.08}s`; io.observe(el); });
 
   /* ---------- Dachform-Auswahl: ARIA-Tabs mit Pfeiltasten ---------- */
   const tabs = [...document.querySelectorAll('.dachform[role="tab"]')];
@@ -185,12 +113,44 @@
     aktualisieren();
   }
 
-  /* ---------- Vorher/Nachher-Regler ---------- */
+  /* ---------- Vorher/Nachher: den Pfeil im Bild direkt ziehen (Maus, Touch, Stift) oder per Tastatur ---------- */
   document.querySelectorAll('.vergleich').forEach((v) => {
-    const regler = v.parentElement.querySelector('.vergleich__regler');
-    if (!regler) return;
-    const setze = () => v.style.setProperty('--pos', `${regler.value}%`);
-    regler.addEventListener('input', setze); setze();
+    const griff = v.querySelector('.vergleich__trenner');
+    if (!griff) return;
+    let pos = 50;
+    let zieht = false;
+    // Ohne JS bleibt der Trenner reine Deko; erst hier wird er zum bedienbaren Regler
+    griff.removeAttribute('aria-hidden');
+    griff.setAttribute('role', 'slider');
+    griff.setAttribute('tabindex', '0');
+    griff.setAttribute('aria-label', 'Vergleich vorher und nachher, Pfeil verschieben');
+    griff.setAttribute('aria-orientation', 'horizontal');
+    griff.setAttribute('aria-valuemin', '0');
+    griff.setAttribute('aria-valuemax', '100');
+    const setze = (p) => {
+      pos = Math.min(100, Math.max(0, p));
+      v.style.setProperty('--pos', `${pos}%`);
+      griff.setAttribute('aria-valuenow', String(Math.round(pos)));
+      griff.setAttribute('aria-valuetext', `${Math.round(pos)} Prozent vorher sichtbar`);
+    };
+    const ausPunkt = (x) => { const r = v.getBoundingClientRect(); setze(((x - r.left) / r.width) * 100); };
+    v.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      zieht = true;
+      v.setPointerCapture(e.pointerId);
+      v.classList.add('zieht');
+      griff.focus({ preventScroll: true });
+      ausPunkt(e.clientX);
+    });
+    v.addEventListener('pointermove', (e) => { if (zieht) ausPunkt(e.clientX); });
+    const ende = () => { zieht = false; v.classList.remove('zieht'); };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => v.addEventListener(ev, ende));
+    griff.addEventListener('keydown', (e) => {
+      const schritt = e.shiftKey ? 10 : 5;
+      const ziel = { ArrowLeft: pos - schritt, ArrowDown: pos - schritt, ArrowRight: pos + schritt, ArrowUp: pos + schritt, Home: 0, End: 100 }[e.key];
+      if (ziel !== undefined) { e.preventDefault(); setze(ziel); }
+    });
+    setze(50);
   });
 
   /* ---------- Anfrage-Assistent (3 Schritte) ---------- */

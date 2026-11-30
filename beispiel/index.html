@@ -19,13 +19,6 @@
 
 <aside class="demo-banner" aria-label="Hinweis zur Beispiel-Website">
   <span>Beispiel-Website · Platzhalter in Gelb · Firmendaten von davidach.de, Stand 30.11.2026, vom Betrieb zu bestätigen</span>
-  <fieldset>
-    <legend>Animation:</legend>
-    <label><input type="radio" name="bewegung" value="dezent"> dezent</label>
-    <label><input type="radio" name="bewegung" value="stark"> stark</label>
-  </fieldset>
-  <span class="demo-banner__stufe" data-stufe-text role="status"></span>
-  <span data-hinweis-reduziert hidden>Ihr Gerät ist auf „Bewegung reduzieren“ gestellt – Animationen sind aus.</span>
 </aside>
 
 <header class="kopf">
@@ -57,14 +50,13 @@
       <source src="video/startseite.mp4" type="video/mp4">
     </video>
     <div class="wrap">
-      <h1 id="held-titel" data-woerter>Ihr Dachdecker-Meisterbetrieb in Nürnberg</h1>
+      <h1 id="held-titel">Ihr Dachdecker-Meisterbetrieb in Nürnberg</h1>
       <p class="held__lead">Steildach, Flachdach, Dach-Innenausbau, Reparatur und Wartung – in Nürnberg und Mittelfranken. Mit eigenem Gerüst.</p>
-      <ul class="held__wege">
-        <li><a href="tel:+4991166480588"><b>Anrufen</b><span class="tabular">0911 66 480 588</span></a></li>
-        <li><a href="https://wa.me/4915750166677"><b>WhatsApp</b><span class="tabular">0157 501 666 77</span></a></li>
-        <li><a href="#kontakt"><b>Anfrage stellen</b><span>in 3 kurzen Schritten</span></a></li>
+      <ul class="held__nummern">
+        <li><span class="held__art">Telefon</span><a class="tabular" href="tel:+4991166480588">0911 66 480 588</a></li>
+        <li><span class="held__art">WhatsApp</span><a class="tabular" href="https://wa.me/4915750166677">0157 501 666 77</a></li>
+        <li><span class="held__art">Anfrage</span><a href="#kontakt">in 3 Schritten</a></li>
       </ul>
-      <button class="held__video-steuerung" type="button" data-video-steuerung hidden>Video anhalten</button>
     </div>
     <p class="held__hinweis"><mark class="platzhalter">[Platzhalter-Video – wird durch KI-Video (Higgsfield) ersetzt]</mark></p>
   </section>
@@ -159,7 +151,7 @@
   <section class="abschnitt abschnitt--ton" id="referenzen" aria-labelledby="ref-titel">
     <div class="wrap wrap--mittel">
       <h2 id="ref-titel" data-einblenden>Vorher und nachher</h2>
-      <p class="einleitung" data-einblenden>Ziehen Sie den Regler, um den Zustand vor und nach der Sanierung zu vergleichen. <mark class="platzhalter">[Platzhalter-Zeichnungen – echte Fotos nach Freigabe durch Betrieb und Bauherren]</mark></p>
+      <p class="einleitung" data-einblenden>Ziehen Sie den Pfeil im Bild nach links oder rechts, um den Zustand vor und nach der Sanierung zu vergleichen. <mark class="platzhalter">[Platzhalter-Zeichnungen – echte Fotos nach Freigabe durch Betrieb und Bauherren]</mark></p>
       <figure data-einblenden>
         <div class="vergleich">
           <svg class="vergleich__bild" viewBox="0 0 640 360" role="img" aria-label="Platzhalter vorher: Dach mit verschobenen und fehlenden Ziegeln">
@@ -178,8 +170,6 @@
           <span class="vergleich__etikett vergleich__etikett--vor" aria-hidden="true">Vorher</span>
           <span class="vergleich__etikett vergleich__etikett--nach" aria-hidden="true">Nachher</span>
         </div>
-        <label class="visually-hidden" for="regler-1">Vergleich vorher/nachher: Anteil „Vorher“ in Prozent</label>
-        <input class="vergleich__regler" id="regler-1" type="range" min="0" max="100" value="50">
         <figcaption><strong>Neueindeckung Satteldach</strong> · Nürnberg-<mark class="platzhalter">[Stadtteil]</mark> · <mark class="platzhalter">[Zeitraum]</mark></figcaption>
       </figure>
       <div class="projekte">
@@ -268,7 +258,8 @@
       <div><h2>Kontakt</h2><ul><li>Telefon <a class="tabular" href="tel:+4991166480588">0911 66 480 588</a></li><li>WhatsApp <a class="tabular" href="https://wa.me/4915750166677">0157 501 666 77</a></li><li><a href="mailto:info@davidach.de">info@davidach.de</a></li></ul></div>
       <div><h2>Seiten</h2><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#referenzen">Referenzen</a></li><li><a href="#">Zertifikate</a> <mark class="platzhalter">[Platzhalter]</mark></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
     </div>
-    <div class="fuss__unten"><span>© 2026 Dachdeckerei DAVIDACH e.K. · Hintergrundvideo: <mark class="platzhalter">[KI-generiert, Higgsfield – Nutzungsrechte prüfen]</mark></span><span><a href="#">Impressum</a> · <a href="#">Datenschutz</a> <mark class="platzhalter">[Entwürfe mit Anwaltsvermerk folgen]</mark></span></div>
+    <div class="fuss__unten"><span>© 2026 Dachdeckerei DAVIDACH e.K. · Hintergrundvideo: <mark class="platzhalter">[KI-generiert, Higgsfield – Nutzungsrechte prüfen]</mark></span><button class="textlink" type="button" data-video-steuerung hidden>Hintergrundvideo anhalten</button>
+    <span><a href="#">Impressum</a> · <a href="#">Datenschutz</a> <mark class="platzhalter">[Entwürfe mit Anwaltsvermerk folgen]</mark></span></div>
   </div>
 </footer>
 

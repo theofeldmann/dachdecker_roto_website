@@ -8,22 +8,21 @@ Wegen Video und Schriften über einen lokalen Webserver öffnen (nicht per Doppe
 ```bash
 python3 -m http.server 8000 --directory beispiel
 ```
-Dann `http://localhost:8000` im Browser. Oben im dunklen Banner zwischen **dezent** und **stark** umschalten.
+Dann `http://localhost:8000` im Browser.
 
 ## Was interaktiv ist
-Beim Umschalten oben im Banner springt die Seite nach oben und baut sich in der gewählten Stufe sichtbar neu auf.
+Es gibt nur eine ruhige Animationsstufe („dezent“). Kein Umschalter, nichts wird im Browser gespeichert.
 
-| Element | dezent | stark |
-|---|---|---|
-| Hintergrundvideo mit Pause-Schalter (pausiert außerhalb des Sichtbereichs) | ✓ | ✓ + langsamer Kamera-Zoom |
-| Inhalte beim Scrollen | blenden nur ein | gleiten abwechselnd von links/rechts, Unschärfe löst sich, leichte Skalierung |
-| Überschrift | statisch | Wort für Wort aus der Unschärfe |
-| Hero-Hintergrund beim Scrollen | fest | Parallax (läuft langsamer als die Seite) |
-| Kontaktknöpfe im Hero | statisch | „atmen“ leicht |
-| Abschnittsüberschriften | statisch | Unterstreichung zeichnet sich |
-| Leistungskarten | Details immer sichtbar | Details klappen bei Maus-Hover/Tastaturfokus auf (Touch: immer sichtbar) |
-| Dachform-Auswahl (Tabs, Pfeiltasten) | ✓ | ✓ + Umriss zeichnet sich |
-| Ablauf-Linie folgt dem Scrollen, Vorher/Nachher-Regler, Anfrage-Assistent | ✓ | ✓ |
+| Element | Verhalten |
+|---|---|
+| Hero | nur Schrift: Überschrift, Text, unterstrichene Textlinks (Telefon, WhatsApp, Anfrage); kein Knopf |
+| Hintergrundvideo | läuft ruhig und pausiert außerhalb des Sichtbereichs; Steuerung als kleiner Textlink im Fuß |
+| Inhalte beim Scrollen | blenden sanft ein |
+| Dachform-Auswahl | Tabs, auch per Pfeiltasten |
+| Leistungskarten | Details immer sichtbar |
+| Ablauf | Linie füllt sich beim Scrollen |
+| Vorher/Nachher | den runden Pfeil im Bild direkt ziehen (Maus, Touch, Stift) oder per Pfeiltasten/Home/End; auch Klick ins Bild |
+| Anfrage-Assistent | 3 Schritte (Attrappe); Übergabe an WhatsApp/E-Mail mit vorausgefülltem Text |
 
 **Immer:** Bei „Bewegung reduzieren“ im Betriebssystem sind alle Animationen aus und das Video steht.
 Ohne JavaScript ist alles sichtbar und bedienbar (Assistent als normales Formular, alle Dachformen untereinander).
