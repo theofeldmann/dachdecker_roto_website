@@ -45,4 +45,23 @@ Abweichungen nur nach vorheriger Rücksprache mit dem Auftraggeber (Repo-Inhaber
 - Korrekturen des Auftraggebers werden hier als dauerhafte Regel ergänzt.
 
 ## Korrekturen des Auftraggebers (dauerhafte Regeln)
-- (noch keine)
+- **2026-11-30 – Designvorlage:** Die Website wird nach der vom Auftraggeber gelieferten Vorlage
+  „Elektrobetrieb_Webentwurf“ (Astro-Build, anonymisierter Elektro-Meisterbetrieb) gestaltet: gleiche Gestaltung
+  und Komponentensprache (Source Serif 4 + Source Sans 3, Navy `#16304f`, Akzent `#1d4877`, Text `#1c2633`,
+  Hero mit abgedunkeltem Hintergrundvideo + Play/Pause-Schalter + prefers-reduced-motion, zentrierte große
+  Telefonnummern, abwechselnd getönte Abschnitte, Leistungsliste zweispaltig, dunkles Band, Kontaktkasten als
+  Definitionsliste, Karte nur als Platzhalter + Textlinks, dreispaltiger Footer, feste Anrufleiste mobil,
+  gelbe Platzhalter `<mark class="platzhalter">`, Brotkrumen auf Unterseiten). Die Konzepte A–D in `konzepte/`
+  sind damit verworfen und dienen nur noch als Archiv.
+- **2026-11-30 – Interaktiv:** Die Website soll interaktiv sein (Umfang in Klärung). Hintergrundvideo für den Hero
+  wird vom Auftraggeber mit Higgsfield erzeugt (KI-Video).
+
+## Merkposten für die Umsetzung (aus den Reviews der Konzepte)
+- Menü nur einmal im DOM (eine Liste, mobil per `<details>` bzw. JS-Umschalter).
+- CSS mobile-first mit `min-width`-Queries.
+- Feste Kontaktleiste als `<aside aria-label="Schnellkontakt">`, `scroll-padding-bottom` gegen verdeckten Fokus, Fokusring innen (`outline-offset` negativ).
+- Skip-Link-Fokus mit ausreichendem Kontrast auch über dem Entwurfsbanner.
+- Alle Platzhalter (`[Ort]`, `[Zeitraum]` …) einheitlich gelb markiert; keine neuen Qualitätsversprechen ohne Marker.
+- Desktop-Menü erst ab ca. 1024 px, sonst Mobilmenü; `white-space:nowrap` für Menüpunkte.
+- Trefferflächen ≥ 44×44 px für alle Links/Schalter in Leisten und Karten.
+- Hintergrundvideo als eigene Datei (nicht Base64 im HTML wie in der Vorlage), Poster-Bild, `preload="metadata"`, Pause-Schalter, reduced-motion.

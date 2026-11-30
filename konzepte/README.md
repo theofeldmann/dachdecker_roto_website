@@ -1,6 +1,6 @@
 # Designkonzepte A–D – Dachdeckerei DAVIDACH (Entwurf)
 
-> **Status:** Stopp 4 – Auswahl durch den Auftraggeber ausstehend.
+> **Status: ARCHIV – verworfen am 30.11.2026.** Der Auftraggeber hat stattdessen die Vorlage „Elektrobetrieb_Webentwurf“ als Gestaltungsgrundlage vorgegeben (siehe CLAUDE.md). Diese Konzepte werden nicht weiterentwickelt.
 > **Kein Produktionscode.** Die HTML-Dateien sind reine Startseiten-Entwürfe zum Vergleichen.
 > Alle Bilder sind Platzhalter, alle Inhalte vom Betrieb zu bestätigen. Kein Material der alten Website (Texte, Fotos, Logos) wurde übernommen.
 >
