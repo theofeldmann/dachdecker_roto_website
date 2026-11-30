@@ -47,13 +47,15 @@ mark.platzhalter{background:var(--c-mark);color:var(--c-ink);padding:0 .25em;bor
 .demo-banner legend{float:left;margin-right:.5rem}
 .demo-banner label{display:inline-flex;align-items:center;gap:.3rem;padding:.35rem .7rem;border:1px solid #8b95a1;border-radius:999px;cursor:pointer;min-height:2.25rem}
 .demo-banner input{accent-color:#fff3b0}
+.demo-banner [hidden]{display:none}
 .demo-banner :focus-visible{outline-color:#fff3b0}
 .no-js .demo-banner fieldset{display:none}
 
 /* ---------- Kopf + Menü (eine Liste im DOM) ---------- */
 .kopf{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--c-line)}
 .kopf__inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.25rem}
-.marke{font:600 1.25rem/1.1 var(--f-serif);color:var(--c-navy);text-decoration:none}
+.marke{font:600 1.25rem/1.1 var(--f-serif);color:var(--c-navy);text-decoration:none;min-width:0}
+@media (min-width:64rem){.marke{flex:none;white-space:nowrap}}
 .marke small{display:block;font:400 .8125rem/1.3 var(--f-body);color:var(--c-muted);letter-spacing:.02em}
 .menu-schalter{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:0 .75rem;background:none;border:1px solid var(--c-line);color:var(--c-navy);font:600 1rem var(--f-body);cursor:pointer}
 .menu-schalter__icon,.menu-schalter__icon::before{display:block;width:1.25rem;height:2px;background:currentColor;position:relative}
@@ -67,13 +69,17 @@ mark.platzhalter{background:var(--c-mark);color:var(--c-ink);padding:0 .25em;bor
 .js .hauptnav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--c-line);padding:0 var(--gut) .5rem;display:none}
 .js .hauptnav.offen{display:block}
 .no-js .kopf__inner{flex-wrap:wrap}.no-js .hauptnav{flex-basis:100%}.no-js .hauptnav ul{display:flex;flex-wrap:wrap;gap:0 1.25rem}.no-js .hauptnav a{border:0}
-.kopf__tel{display:none;font-weight:600;color:var(--c-navy);text-decoration:none;border-bottom:2px solid var(--c-navy);padding:.25rem 0}
-@media (min-width:64rem){
+/* Kontaktwege im Kopf (Desktop): drei gleichrangige Schaltflächen */
+.kopf__kontakt{display:none;gap:.4rem}
+.kopf__kontakt a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .8rem;border:2px solid var(--c-navy);color:var(--c-navy);font-weight:600;font-size:1rem;text-decoration:none;white-space:nowrap}
+.kopf__kontakt a:hover{background:var(--c-surface-2)}
+@media (min-width:64rem){.kopf__kontakt{display:flex;margin-left:auto}}
+@media (min-width:80rem){
   .menu-schalter{display:none}
   .js .hauptnav,.hauptnav{position:static;display:block;padding:0;border:0;background:none}
-  .hauptnav ul{display:flex;gap:1.5rem}
-  .hauptnav a{border:0;padding:.5rem 0;font-weight:400}
-  .kopf__tel{display:inline-block}
+  .hauptnav ul{display:flex;gap:1.1rem}
+  .hauptnav a{border:0;padding:.5rem 0;font-weight:400;font-size:1.0625rem}
+  .kopf__kontakt{margin-left:0}
 }
 
 /* ---------- Hero mit Hintergrundvideo ---------- */
@@ -90,7 +96,7 @@ mark.platzhalter{background:var(--c-mark);color:var(--c-ink);padding:0 .25em;bor
 .held :focus-visible{outline-color:#fff3b0}
 .held__video-steuerung{margin-top:1.75rem;min-height:2.75rem;font:inherit;font-size:.9375rem;color:#fff;cursor:pointer;background:rgba(255,255,255,.08);border:1px solid #e3eaf2;padding:.5rem 1rem}
 .held__video-steuerung[hidden]{display:none}
-.held__hinweis{position:absolute;right:.75rem;bottom:.5rem;font-size:.75rem;color:#c9d3dd;margin:0}
+.held__hinweis{position:absolute;right:.75rem;bottom:.5rem;font-size:.8125rem;margin:0}
 @media (min-width:48rem){.held__wege{grid-template-columns:repeat(3,1fr)}}
 /* Wortweises Einblenden (nur Stufe „stark“) */
 .wort{display:inline-block;opacity:0;transform:translateY(.4em);animation:wort-ein .7s cubic-bezier(.2,.7,.2,1) forwards}
@@ -222,7 +228,12 @@ figure{margin:0}
 .kasten__daten div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.75rem;padding:.85rem 1.25rem;border-bottom:1px solid var(--c-line)}
 .kasten__daten div:last-child{border-bottom:0}
 .kasten__daten dt{color:var(--c-muted)}.kasten__daten dd{margin:0;overflow-wrap:anywhere}
-.kontakt__karte{margin-top:1rem;font-size:1rem}
+.kontakt__karte{margin-top:.5rem;font-size:1rem}
+.kontakt__kartenbild{margin-top:1.5rem}
+.nojs-hinweis{display:none;font-weight:600}
+.no-js .nojs-hinweis{display:block}
+/* Trefferflächen ≥ 44 px auch für Textlinks in Kasten und Fuß */
+.kasten__daten a,.fuss li a,.fuss__unten a,.kontakt__karte a{display:inline-flex;align-items:center;min-height:2.75rem}
 
 /* ---------- Fuß ---------- */
 .fuss{background:var(--c-navy);color:#e3eaf2;padding:3rem 0 1.5rem;font-size:1rem}
@@ -236,8 +247,7 @@ figure{margin:0}
 
 /* ---------- Feste Kontaktleiste (mobil) ---------- */
 .anrufleiste{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--c-line);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;box-shadow:0 -4px 16px rgba(22,48,79,.08)}
-.anrufleiste a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.5rem;text-decoration:none;font-weight:600;font-size:1rem;border:2px solid var(--c-navy);color:var(--c-navy);background:#fff}
-.anrufleiste a:first-child{background:var(--c-navy);color:#fff}
+.anrufleiste a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.5rem;text-decoration:none;font-weight:600;font-size:1rem;border:2px solid var(--c-navy);background:var(--c-navy);color:#fff}   /* alle drei gleich stark */
 .anrufleiste small{font-weight:400;font-size:.75rem}
 .anrufleiste a:focus-visible{outline:3px solid #fff3b0;outline-offset:-6px;box-shadow:inset 0 0 0 7px var(--c-ink)}
 @media (min-width:64rem){.anrufleiste{display:none}}

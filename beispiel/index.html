@@ -24,6 +24,7 @@
     <label><input type="radio" name="bewegung" value="dezent"> dezent</label>
     <label><input type="radio" name="bewegung" value="stark"> stark</label>
   </fieldset>
+  <span data-hinweis-reduziert hidden>Ihr Gerät ist auf „Bewegung reduzieren“ gestellt – Animationen sind aus.</span>
 </aside>
 
 <header class="kopf">
@@ -39,7 +40,11 @@
         <li><a href="#kontakt">Kontakt</a></li>
       </ul>
     </nav>
-    <a class="kopf__tel tabular" href="tel:+4991166480588"><span class="visually-hidden">Büro anrufen: </span>0911 66 480 588</a>
+    <div class="kopf__kontakt" role="group" aria-label="Schnellkontakt">
+      <a class="tabular" href="tel:+4991166480588"><span class="visually-hidden">Anrufen: </span>0911 66 480 588</a>
+      <a href="https://wa.me/4915750166677">WhatsApp</a>
+      <a href="#kontakt">Anfrage</a>
+    </div>
   </div>
 </header>
 
@@ -52,7 +57,7 @@
     </video>
     <div class="wrap">
       <h1 id="held-titel" data-woerter>Ihr Dachdecker-Meisterbetrieb in Nürnberg</h1>
-      <p class="held__lead">Steildach, Flachdach, Dach-Innenausbau, Reparatur und Wartung – für Wohnhäuser in Nürnberg und Mittelfranken. Mit eigenem Gerüst.</p>
+      <p class="held__lead">Steildach, Flachdach, Dach-Innenausbau, Reparatur und Wartung – in Nürnberg und Mittelfranken. Mit eigenem Gerüst.</p>
       <ul class="held__wege">
         <li><a href="tel:+4991166480588"><b>Anrufen</b><span class="tabular">0911 66 480 588</span></a></li>
         <li><a href="https://wa.me/4915750166677"><b>WhatsApp</b><span class="tabular">0157 501 666 77</span></a></li>
@@ -60,7 +65,7 @@
       </ul>
       <button class="held__video-steuerung" type="button" data-video-steuerung hidden>Video anhalten</button>
     </div>
-    <p class="held__hinweis">Platzhalter-Video – wird durch KI-Video (Higgsfield) ersetzt</p>
+    <p class="held__hinweis"><mark class="platzhalter">[Platzhalter-Video – wird durch KI-Video (Higgsfield) ersetzt]</mark></p>
   </section>
 
   <!-- ===== Betrieb ===== -->
@@ -117,11 +122,11 @@
     <div class="wrap wrap--mittel">
       <h2 id="leistungen-titel" data-einblenden>Was wir für Sie übernehmen</h2>
       <ul class="leistungen">
-        <li class="leistung" data-einblenden><h3><a href="#kontakt">Steildach</a></h3><p>Neueindeckung, Umdeckung, Dachfenster, Gauben und Spenglerarbeiten.</p><div class="leistung__details"><div><p class="leistung__mehr">Auch: Wärmeschutzmaßnahmen · Asbestsanierung <mark class="platzhalter">[TRGS 519 – nur nach Nachweis]</mark></p></div></div></li>
-        <li class="leistung" data-einblenden><h3><a href="#kontakt">Flachdach</a></h3><p>Abdichtung von Flachdächern, Garagen und Balkonen.</p><div class="leistung__details"><div><p class="leistung__mehr">Auch: Lichtkuppeln · Bauwerksabdichtung · Terrassenüberdachungen</p></div></div></li>
-        <li class="leistung" data-einblenden><h3><a href="#kontakt">Dach-Innenausbau</a></h3><p>Aus dem Speicher wird Wohnraum – mit Dämmung und Trockenbau.</p><div class="leistung__details"><div><p class="leistung__mehr">Auch: Prüfung und Planung · Schall- und Brandschutz · Bodenbeläge</p></div></div></li>
-        <li class="leistung" data-einblenden><h3><a href="#kontakt">Reparatur und Wartung</a></h3><p>Inspektion von Eindeckung, Anschlüssen und Entwässerung – Schäden beheben, bevor sie wachsen.</p><div class="leistung__details"><div><p class="leistung__mehr">Auch: Sturmschäden <mark class="platzhalter">[Erreichbarkeit nicht zusagen – vom Betrieb zu klären]</mark></p></div></div></li>
-        <li class="leistung" data-einblenden><h3><a href="#kontakt">Eigenes Gerüst</a></h3><p>Gerüste aus eigenem Bestand, angepasst an Ihre Dachform.</p><div class="leistung__details"><div><p class="leistung__mehr">Für Einfamilien- und Mehrfamilienhäuser</p></div></div></li>
+        <li class="leistung" data-einblenden><h3><a href="#kontakt">Steildach<span class="visually-hidden"> – anfragen</span></a></h3><p>Neueindeckung, Umdeckung, Dachfenster, Gauben und Spenglerarbeiten.</p><div class="leistung__details"><div><p class="leistung__mehr">Auch: Wärmeschutzmaßnahmen · Asbestsanierung <mark class="platzhalter">[TRGS 519 – nur nach Nachweis]</mark></p></div></div></li>
+        <li class="leistung" data-einblenden><h3><a href="#kontakt">Flachdach<span class="visually-hidden"> – anfragen</span></a></h3><p>Abdichtung von Flachdächern, Garagen und Balkonen.</p><div class="leistung__details"><div><p class="leistung__mehr">Auch: Lichtkuppeln · Bauwerksabdichtung · Terrassenüberdachungen</p></div></div></li>
+        <li class="leistung" data-einblenden><h3><a href="#kontakt">Dach-Innenausbau<span class="visually-hidden"> – anfragen</span></a></h3><p>Aus dem Speicher wird Wohnraum – mit Dämmung und Trockenbau.</p><div class="leistung__details"><div><p class="leistung__mehr">Auch: Prüfung und Planung · Schall- und Brandschutz · Bodenbeläge</p></div></div></li>
+        <li class="leistung" data-einblenden><h3><a href="#kontakt">Reparatur und Wartung<span class="visually-hidden"> – anfragen</span></a></h3><p>Inspektion von Eindeckung, Anschlüssen und Entwässerung – Schäden beheben, bevor sie wachsen.</p><div class="leistung__details"><div><p class="leistung__mehr">Auch: Sturmschäden <mark class="platzhalter">[Erreichbarkeit nicht zusagen – vom Betrieb zu klären]</mark></p></div></div></li>
+        <li class="leistung" data-einblenden><h3><a href="#kontakt">Eigenes Gerüst<span class="visually-hidden"> – anfragen</span></a></h3><p>Gerüste aus eigenem Bestand, angepasst an Ihre Dachform.</p><div class="leistung__details"><div><p class="leistung__mehr">Für Einfamilien- und Mehrfamilienhäuser</p></div></div></li>
       </ul>
     </div>
   </section>
@@ -220,15 +225,16 @@
             <label class="feld">Nachricht (freiwillig)<textarea name="nachricht" rows="3"></textarea></label>
             <dl class="zusammenfassung" aria-label="Ihre Angaben"></dl>
             <div class="senden-wege">
-              <button class="knopf knopf--voll" type="submit">Anfrage absenden</button>
+              <button class="knopf knopf--voll" type="submit" data-absenden hidden disabled>Anfrage absenden</button>
+              <p class="nojs-hinweis">In dieser Beispielversion ohne JavaScript bitte anrufen, per WhatsApp oder per E-Mail anfragen.</p>
               <a class="knopf knopf--rahmen" data-whatsapp href="https://wa.me/4915750166677">Stattdessen per WhatsApp senden</a>
               <a class="knopf knopf--rahmen" data-mail href="mailto:info@davidach.de">Stattdessen per E-Mail senden</a>
             </div>
-            <p class="demo-hinweis">Beispiel: „Anfrage absenden“ überträgt nichts. WhatsApp und E-Mail öffnen Ihre eigene App mit vorausgefülltem Text. Hinweise zur Datenverarbeitung: <a href="#">Datenschutzerklärung</a> <mark class="platzhalter">[Entwurf]</mark></p>
+            <p class="demo-hinweis">Beispiel: „Anfrage absenden“ überträgt nichts. WhatsApp und E-Mail öffnen Ihre eigene App mit vorausgefülltem Text. Hinweise zur Datenverarbeitung: <a href="#">Datenschutzerklärung</a> <mark class="platzhalter">[Entwurf mit Anwaltsvermerk folgt]</mark></p>
             <p class="erfolg" tabindex="-1" hidden>Vielen Dank! (Beispiel – es wurde nichts gesendet.)</p>
           </fieldset>
 
-          <p class="fehler" role="alert"></p>
+          <p class="fehler" id="assistent-fehler" role="alert"></p>
           <div class="assistent__nav">
             <button class="knopf knopf--rahmen" type="button" data-zurueck hidden>Zurück</button>
             <button class="knopf knopf--voll" type="button" data-weiter>Weiter</button>
@@ -246,6 +252,7 @@
               <div><dt>Bürozeiten</dt><dd><mark class="platzhalter">[vom Betrieb zu liefern]</mark></dd></div>
             </dl>
           </section>
+          <div class="ph ph--4x3 kontakt__kartenbild" role="img" aria-label="Platzhalter – Karte: Anfahrt"><span aria-hidden="true">Karte: Anfahrt<br><mark class="platzhalter">[keine eingebettete Karte – nur Links]</mark></span></div>
           <p class="kontakt__karte">Anfahrt: <a class="ziel" href="https://www.openstreetmap.org/search?query=Julius-Lo%C3%9Fmann-Str.%2022a%2C%2090469%20N%C3%BCrnberg" rel="noopener noreferrer">in OpenStreetMap öffnen</a> · <a class="ziel" href="https://www.google.com/maps/search/?api=1&amp;query=Julius-Lo%C3%9Fmann-Str.+22a%2C+90469+N%C3%BCrnberg" rel="noopener noreferrer">in Google Maps öffnen</a></p>
         </div>
       </div>
@@ -260,7 +267,7 @@
       <div><h2>Kontakt</h2><ul><li>Telefon <a class="tabular" href="tel:+4991166480588">0911 66 480 588</a></li><li>WhatsApp <a class="tabular" href="https://wa.me/4915750166677">0157 501 666 77</a></li><li><a href="mailto:info@davidach.de">info@davidach.de</a></li></ul></div>
       <div><h2>Seiten</h2><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#referenzen">Referenzen</a></li><li><a href="#">Zertifikate</a> <mark class="platzhalter">[Platzhalter]</mark></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
     </div>
-    <div class="fuss__unten"><span>© 2026 Dachdeckerei DAVIDACH e.K. · Hintergrundvideo: <mark class="platzhalter">[KI-generiert, Higgsfield – Nutzungsrechte prüfen]</mark></span><span><a href="#">Impressum</a> · <a href="#">Datenschutz</a></span></div>
+    <div class="fuss__unten"><span>© 2026 Dachdeckerei DAVIDACH e.K. · Hintergrundvideo: <mark class="platzhalter">[KI-generiert, Higgsfield – Nutzungsrechte prüfen]</mark></span><span><a href="#">Impressum</a> · <a href="#">Datenschutz</a> <mark class="platzhalter">[Entwürfe mit Anwaltsvermerk folgen]</mark></span></div>
   </div>
 </footer>
 

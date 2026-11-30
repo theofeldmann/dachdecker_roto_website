@@ -30,7 +30,17 @@
     r.addEventListener('change', () => { if (r.checked) { merkeStufe(r.value); setzeStufe(r.value); } });
   });
   setzeStufe(start);
-  reduziert.addEventListener?.('change', () => setzeStufe(leseStufe() || 'stark'));
+  const hinweisReduziert = document.querySelector('[data-hinweis-reduziert]');
+  const pruefeReduziert = () => {
+    if (hinweisReduziert) hinweisReduziert.hidden = !reduziert.matches;
+    schalter.forEach((r) => { r.disabled = reduziert.matches; });
+  };
+  pruefeReduziert();
+  reduziert.addEventListener?.('change', () => {
+    setzeStufe(leseStufe() || 'stark'); pruefeReduziert();
+    const v = document.querySelector('[data-hintergrundvideo]');
+    if (reduziert.matches && v && !v.paused) v.pause();
+  });
   const stark = () => root.dataset.bewegung === 'stark';
   const bewegt = () => root.dataset.bewegung !== 'aus';
 
@@ -45,6 +55,9 @@
     });
     nav.addEventListener('click', (e) => { if (e.target.closest('a')) zu(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('offen')) { zu(); menuKnopf.focus(); } });
+    // schließen, wenn Klick oder Fokus das Menü verlässt
+    document.addEventListener('click', (e) => { if (nav.classList.contains('offen') && !nav.contains(e.target) && !menuKnopf.contains(e.target)) zu(); });
+    nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget) && e.relatedTarget !== menuKnopf) zu(); });
   }
 
   /* ---------- Hintergrundvideo (wie Vorlage) + Pause außerhalb des Sichtbereichs ---------- */
@@ -159,7 +172,23 @@
     const weiter = form.querySelector('[data-weiter]');
     const status = form.querySelector('[data-status]');
     const fehler = form.querySelector('.fehler');
+    const absenden = form.querySelector('[data-absenden]');
+    const erfolg = form.querySelector('.erfolg');
     let aktuell = 0;
+
+    // Absenden ist im HTML deaktiviert (ohne JS darf nichts übertragen werden) – erst hier freigeben.
+    absenden.hidden = false; absenden.disabled = false;
+
+    const fehlerWeg = () => {
+      fehler.textContent = '';
+      form.querySelectorAll('[aria-invalid]').forEach((el) => { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); });
+    };
+    const zeigeFehler = (el, msg) => {
+      fehler.textContent = msg;
+      el.setAttribute('aria-invalid', 'true');
+      el.setAttribute('aria-describedby', fehler.id);
+      el.focus();
+    };
 
     const zeige = (i, fokus = true) => {
       aktuell = i;
@@ -168,27 +197,35 @@
       zurueck.hidden = i === 0;
       weiter.hidden = i === schrittEls.length - 1;
       status.textContent = `Schritt ${i + 1} von ${schrittEls.length}`;
-      fehler.textContent = '';
+      fehlerWeg();
+      erfolg.hidden = true;
       if (i === schrittEls.length - 1) zusammenfassen();
       if (fokus) schrittEls[i].querySelector('legend').focus();
     };
     schrittEls.forEach((s) => s.querySelector('legend').setAttribute('tabindex', '-1'));
 
+    // liefert null oder {el, msg} – das Element bekommt Fokus und aria-invalid
     const pruefe = (i) => {
       const s = schrittEls[i];
       const gruppen = new Set([...s.querySelectorAll('input[type=radio][required]')].map((r) => r.name));
-      for (const g of gruppen) if (!s.querySelector(`input[name="${g}"]:checked`)) return 'Bitte wählen Sie eine Option aus.';
-      for (const f of s.querySelectorAll('input:not([type=radio]),textarea')) {
-        if (!f.checkValidity()) { f.focus(); return `Bitte füllen Sie „${f.labels[0].firstChild.textContent.trim()}“ aus.`; }
+      for (const g of gruppen) {
+        if (!s.querySelector(`input[name="${g}"]:checked`)) return { el: s.querySelector(`input[name="${g}"]`), msg: 'Bitte wählen Sie eine Option aus.' };
       }
-      return '';
+      for (const f of s.querySelectorAll('input:not([type=radio]),textarea')) {
+        if (!f.checkValidity()) return { el: f, msg: `Bitte füllen Sie „${f.labels[0].firstChild.textContent.trim()}“ aus.` };
+      }
+      return null;
     };
-    weiter.addEventListener('click', () => {
-      const msg = pruefe(aktuell);
-      if (msg) { fehler.textContent = msg; return; }
+    const vor = () => {
+      const p = pruefe(aktuell);
+      if (p) { zeigeFehler(p.el, p.msg); return; }
       zeige(aktuell + 1);
-    });
+    };
+    weiter.addEventListener('click', vor);
     zurueck.addEventListener('click', () => zeige(aktuell - 1));
+    form.addEventListener('change', fehlerWeg);
+    form.addEventListener('input', () => { if (aktuell === schrittEls.length - 1) zusammenfassen(); });
+    form.querySelectorAll('[data-whatsapp],[data-mail]').forEach((a) => a.addEventListener('click', zusammenfassen));
 
     const wert = (n) => form.querySelector(`[name="${n}"]:checked`)?.value || form.querySelector(`[name="${n}"]`)?.value || '';
     function zusammenfassen() {
@@ -209,8 +246,14 @@
     }
     form.addEventListener('submit', (e) => {
       e.preventDefault();                       // Demo: es wird nichts übertragen
-      for (let i = 0; i < schrittEls.length; i++) { const m = pruefe(i); if (m) { zeige(i); fehler.textContent = m; return; } }
-      const ok = form.querySelector('.erfolg'); ok.hidden = false; ok.focus();
+      // Enter in Schritt 1/2 (implizites Absenden) wie „Weiter“ behandeln
+      if (aktuell < schrittEls.length - 1) { vor(); return; }
+      for (let i = 0; i < schrittEls.length; i++) {
+        const p = pruefe(i);
+        if (p) { if (i !== aktuell) zeige(i, false); zeigeFehler(p.el, p.msg); return; }
+      }
+      zusammenfassen();
+      erfolg.hidden = false; erfolg.focus();
     });
     zeige(0, false);
   }
