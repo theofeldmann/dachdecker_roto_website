@@ -65,6 +65,8 @@ Abweichungen nur nach vorheriger Rücksprache mit dem Auftraggeber (Repo-Inhaber
   und unterstrichene Textlinks (Telefon, WhatsApp, Anfrage). Die Videosteuerung (WCAG 2.2.2) ist nur ein ganz kleiner
   Textlink „Video anhalten“ unten rechts im Hero (nicht in der Mitte, kein Knopf-Aussehen, Trefferfläche ~44 px).
   Im Kopf ebenfalls nur Textlinks. Offen: feste mobile Kontaktleiste.
+- **2026-12-01 – Hero-Schleier:** Der Schleier über dem Hintergrundvideo ist neutral fast schwarz (`rgba(10,11,14,…)`),
+  nicht blau. Bei jeder Änderung Kontrast von Schrift gegen den hellsten Videopunkt messen (≥ 4,5:1).
 
 ## Merkposten für die Umsetzung (aus den Reviews der Konzepte)
 - Menü nur einmal im DOM (eine Liste, mobil per `<details>` bzw. JS-Umschalter).
