@@ -9,6 +9,8 @@ Wegen Video und Schriften über einen lokalen Webserver öffnen (nicht per Doppe
 python3 -m http.server 8000 --directory beispiel
 ```
 Dann `http://localhost:8000` im Browser.
+Hinweis: Der einfache Python-Server unterstützt keine Range-Anfragen; im Video kann dort nicht gesprungen werden (es spielt trotzdem).
+Cloudflare Pages unterstützt sie.
 
 ## Was interaktiv ist
 Es gibt nur eine ruhige Animationsstufe („dezent“). Kein Umschalter, nichts wird im Browser gespeichert.
