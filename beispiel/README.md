@@ -37,9 +37,11 @@ Kein horizontales Scrollen bei 320/390/768/1024/1440 px · kein Fokus von Kopf o
 Menü, Tabs, Regler, Assistent (Fehlerfall, Erfolg, URL bleibt leer) · 0 JS-Fehler · 0 externe Anfragen beim Laden ·
 reduzierte Bewegung · ohne JavaScript.
 
-## Platzhalter
-- `video/startseite.*` + `bilder/startseite-video-poster.jpg`: **selbst erzeugtes Platzhalter-Video** (Ziegel-Grafik,
-  nahtlose Schleife). Wird durch das Higgsfield-Video ersetzt (Nutzungsrechte prüfen, als KI-generiert kennzeichnen).
+## Platzhalter und Herkunft
+- `video/startseite.*` + `bilder/startseite-video-poster.jpg`: **KI-generiertes Video (Higgsfield)** des Auftraggebers, 1280×720,
+  ohne Ton, zur nahtlosen Schleife gerechnet (letzte Sekunde blendet in den Anfang, 5 s). **Nutzungsrechte des Higgsfield-Tarifs
+  vor einer Veröffentlichung prüfen** und auf der Seite als KI-generiert kennzeichnen (Fußzeile und gelber Hinweis im Hero).
+  Es zeigt kein echtes Projekt des Betriebs.
 - Gelbe Marker `[…]`: Angaben, die der Betrieb liefern oder bestätigen muss.
 - Firmendaten (Name, Inhaber, Adresse, Telefon, WhatsApp, E-Mail, Leistungen): davidach.de, Stand 30.11.2026.
 

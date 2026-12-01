@@ -79,7 +79,7 @@ mark.platzhalter{background:var(--c-mark);color:var(--c-ink);padding:0 .25em;bor
 
 /* ---------- Hero mit Hintergrundvideo ---------- */
 .held{position:relative;isolation:isolate;overflow:hidden;color:#fff;text-align:center;padding:4.5rem 0 4rem;min-height:min(88vh,46rem);display:flex;align-items:center}
-.held::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,38,64,.86) 0%,rgba(18,38,64,.74) 55%,rgba(18,38,64,.9) 100%)}
+.held::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,38,64,.70) 0%,rgba(18,38,64,.60) 55%,rgba(18,38,64,.82) 100%)}   /* Kontrast auf dem hellsten Videopunkt gemessen: Text >= 5,2:1 */
 .no-js .held__hintergrund{display:none}   /* ohne JS keine nativen Videosteuerelemente im Hero */
 .no-js .held{background:#16304f url(bilder/startseite-video-poster.jpg) center/cover}
 .no-js .kopf{position:static}               /* ohne JS bricht das Menü um; Sticky würde den Fokus verdecken */
