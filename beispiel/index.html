@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- BEISPIEL-WEBSITE / DEMO – kein Produktionscode, nicht öffentlich. Gestaltung nach Vorlage „Elektrobetrieb_Webentwurf“. -->
+<!-- BEISPIEL-WEBSITE / DEMO – kein Produktionscode, nicht öffentlich. Gestaltung: Vollbild-Hero, dünne Headline, Blaugrau + Hellblau, Liquid Glass. -->
 <title>Dachdecker in Nürnberg – Dachdeckerei DAVIDACH (Beispiel)</title>
 <meta name="description" content="Steildach, Flachdach, Dach-Innenausbau, Reparatur und Wartung – Dachdecker-Meisterbetrieb in Nürnberg und Mittelfranken, mit eigenem Gerüst.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#16304f">
+<meta name="theme-color" content="#222d38">
 <meta name="format-detection" content="telephone=no">
-<link rel="preload" href="fonts/source-serif-4/SourceSerif4-Semibold.ttf.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/source-sans-3/SourceSans3-Regular.ttf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter/inter-latin-200-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stil.css">
 <script src="app.js" defer></script>
 </head>
@@ -18,12 +18,12 @@
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
 <aside class="demo-banner" aria-label="Hinweis zur Beispiel-Website">
-  <span>Beispiel-Website · Platzhalter in Gelb · Firmendaten von davidach.de, Stand 30.11.2026, vom Betrieb zu bestätigen</span>
+  <span>Entwurf · Gelbe Marker = vom Betrieb zu bestätigen · Firmendaten von davidach.de, Stand 30.11.2026</span>
 </aside>
 
 <header class="kopf">
   <div class="wrap kopf__inner">
-    <a class="marke" href="index.html" aria-current="page">Dachdeckerei DAVIDACH<small>Dachdecker-Meisterbetrieb · Nürnberg</small></a>
+    <a class="marke" href="index.html" aria-current="page">Davidach<span class="visually-hidden"> Dachdeckerei e.K., Startseite</span></a>
     <button class="menu-schalter" type="button" aria-expanded="false" aria-controls="hauptnav"><span class="menu-schalter__icon" aria-hidden="true"></span>Menü</button>
     <nav class="hauptnav" id="hauptnav" aria-label="Hauptmenü">
       <ul>
@@ -49,14 +49,22 @@
       <source src="video/startseite.webm" type="video/webm">
       <source src="video/startseite.mp4" type="video/mp4">
     </video>
-    <div class="wrap">
-      <h1 id="held-titel">Ihr Dachdecker-Meisterbetrieb in Nürnberg</h1>
-      <p class="held__lead">Steildach, Flachdach, Dach-Innenausbau, Reparatur und Wartung – in Nürnberg und Mittelfranken. Mit eigenem Gerüst.</p>
-      <ul class="held__nummern">
-        <li><span class="held__art">Telefon</span><a class="tabular" href="tel:+4991166480588">0911 66 480 588</a></li>
-        <li><span class="held__art">WhatsApp</span><a class="tabular" href="https://wa.me/4915750166677">0157 501 666 77</a></li>
-        <li><span class="held__art">Anfrage</span><a href="#kontakt">in 3 Schritten</a></li>
-      </ul>
+    <div class="wrap held__inhalt-wrap">
+      <div class="held__inhalt">
+        <p class="ueber ueber--hell">Dachdecker-Meisterbetrieb · Nürnberg</p>
+        <h1 id="held-titel">Ihr Dach in Meisterhand</h1>
+        <p class="held__lead">Steildach, Flachdach, Dach-Innenausbau, Reparatur und Wartung – in Nürnberg und Mittelfranken. Mit eigenem Gerüst.</p>
+        <ul class="held__nummern">
+          <li><span class="held__art">Telefon</span><a class="tabular" href="tel:+4991166480588">0911 66 480 588</a></li>
+          <li><span class="held__art">WhatsApp</span><a class="tabular" href="https://wa.me/4915750166677">0157 501 666 77</a></li>
+          <li><span class="held__art">Anfrage</span><a href="#kontakt">in 3 Schritten</a></li>
+        </ul>
+      </div>
+      <dl class="glas held__zahlen" aria-label="Kennzahlen (teilweise Platzhalter)">
+        <div><dt>Leistungen</dt><dd>5</dd></div>
+        <div><dt>Projekte</dt><dd><mark class="platzhalter">[Zahl]</mark></dd></div>
+        <div><dt>Gegründet</dt><dd><mark class="platzhalter">[Jahr]</mark></dd></div>
+      </dl>
     </div>
     <button class="held__video" type="button" data-video-steuerung hidden>Video anhalten</button>
     <p class="held__hinweis"><mark class="platzhalter">[KI-generiertes Video (Higgsfield) – Nutzungsrechte prüfen]</mark></p>
@@ -66,10 +74,11 @@
   <section class="abschnitt abschnitt--ton" id="betrieb" aria-labelledby="betrieb-titel">
     <div class="wrap wrap--mittel betrieb">
       <div data-einblenden>
+        <p class="ueber">Über uns</p>
         <h2 id="betrieb-titel">Meisterbetrieb mit eigenem Gerüst</h2>
         <p>Die Dachdeckerei DAVIDACH e.K. wird von Dachdeckermeister David Gevorgyan geführt. Wir decken, dichten, bauen aus und reparieren – und stellen die passenden Gerüste aus eigenem Bestand.</p>
         <p><mark class="platzhalter">[Gründungsjahr, Teamgröße, Ausbildungsbetrieb? – vom Betrieb zu liefern]</mark></p>
-        <p><a class="ziel" href="#kontakt">Lernen Sie uns kennen</a></p>
+        <p><a class="knopf knopf--voll" href="#kontakt">Lernen Sie uns kennen</a></p>
       </div>
       <div class="ph ph--4x5" role="img" aria-label="Platzhalter – Foto: Inhaber auf der Baustelle" data-einblenden><span aria-hidden="true">Foto: Inhaber<br><mark class="platzhalter">[nur mit Einwilligung]</mark></span></div>
     </div>
@@ -78,6 +87,7 @@
   <!-- ===== Interaktiv: Dachform wählen ===== -->
   <section class="abschnitt" aria-labelledby="dachform-titel">
     <div class="wrap wrap--mittel">
+      <p class="ueber" data-einblenden>Orientierung</p>
       <h2 id="dachform-titel" data-einblenden>Welches Dach haben Sie?</h2>
       <p class="einleitung" data-einblenden>Wählen Sie Ihre Dachform – wir zeigen, wobei wir typischerweise helfen.</p>
       <div class="dachformen" data-einblenden>
@@ -112,8 +122,9 @@
   </section>
 
   <!-- ===== Leistungen ===== -->
-  <section class="abschnitt abschnitt--ton" id="leistungen" aria-labelledby="leistungen-titel">
+  <section class="abschnitt abschnitt--foto" id="leistungen" aria-labelledby="leistungen-titel">
     <div class="wrap wrap--mittel">
+      <p class="ueber ueber--hell" data-einblenden>Leistungen</p>
       <h2 id="leistungen-titel" data-einblenden>Was wir für Sie übernehmen</h2>
       <ul class="leistungen">
         <li class="leistung" data-einblenden><h3><a href="#kontakt">Steildach<span class="visually-hidden"> – anfragen</span></a></h3><p>Neueindeckung, Umdeckung, Dachfenster, Gauben und Spenglerarbeiten.</p><div class="leistung__details"><div><p class="leistung__mehr">Auch: Wärmeschutzmaßnahmen · Asbestsanierung <mark class="platzhalter">[TRGS 519 – nur nach Nachweis]</mark></p></div></div></li>
@@ -128,6 +139,7 @@
   <!-- ===== Ablauf ===== -->
   <section class="abschnitt" aria-labelledby="ablauf-titel">
     <div class="wrap wrap--mittel">
+      <p class="ueber" data-einblenden>Ablauf</p>
       <h2 id="ablauf-titel" data-einblenden>So läuft Ihr Dachprojekt ab</h2>
       <ol class="ablauf">
         <li><h3>Kontakt</h3><p>Sie rufen an, schreiben per WhatsApp oder nutzen die Anfrage.</p></li>
@@ -139,18 +151,22 @@
   </section>
 
   <!-- ===== Dunkles Band: Konfigurator ===== -->
-  <section class="band" id="konfigurator" aria-labelledby="konf-titel">
-    <div class="wrap wrap--mittel" data-einblenden>
-      <h2 id="konf-titel">Dachfenster selbst planen</h2>
-      <p>Mit dem Dachfenster-Konfigurator von VELUX planen Sie Ihr Fenster in wenigen Schritten. Der Konfigurator ist ein Angebot von VELUX und öffnet sich in einem neuen Tab.</p>
-      <a class="knopf" href="https://dachfensterkonfigurator.de/" target="_blank" rel="noopener noreferrer">Zum Konfigurator <span class="visually-hidden">(öffnet in neuem Tab, externe Website)</span><span aria-hidden="true">↗</span></a>
-      <p><mark class="platzhalter">[Partner-Verknüpfung nur nach Zustimmung von Betrieb und VELUX]</mark></p>
+  <section class="abschnitt abschnitt--foto" id="konfigurator" aria-labelledby="konf-titel">
+    <div class="wrap wrap--mittel">
+      <div class="glas konfig" data-einblenden>
+        <p class="ueber ueber--hell">Dachfenster</p>
+        <h2 id="konf-titel">Dachfenster selbst planen</h2>
+        <p>Mit dem Dachfenster-Konfigurator von VELUX planen Sie Ihr Fenster in wenigen Schritten. Der Konfigurator ist ein Angebot von VELUX und öffnet sich in einem neuen Tab.</p>
+        <p><a class="knopf knopf--hell" href="https://dachfensterkonfigurator.de/" target="_blank" rel="noopener noreferrer">Zum Konfigurator <span class="visually-hidden">(öffnet in neuem Tab, externe Website)</span><span aria-hidden="true">↗</span></a></p>
+        <p><mark class="platzhalter">[Partner-Verknüpfung nur nach Zustimmung von Betrieb und VELUX]</mark></p>
+      </div>
     </div>
   </section>
 
   <!-- ===== Referenzen ===== -->
   <section class="abschnitt abschnitt--ton" id="referenzen" aria-labelledby="ref-titel">
     <div class="wrap wrap--mittel">
+      <p class="ueber" data-einblenden>Referenzen</p>
       <h2 id="ref-titel" data-einblenden>Vorher und nachher</h2>
       <p class="einleitung" data-einblenden>Ziehen Sie den Pfeil im Bild nach links oder rechts, um den Zustand vor und nach der Sanierung zu vergleichen. <mark class="platzhalter">[Platzhalter-Zeichnungen – echte Fotos nach Freigabe durch Betrieb und Bauherren]</mark></p>
       <figure data-einblenden>
@@ -183,6 +199,7 @@
   <!-- ===== Kontakt: Anfrage-Assistent + Kontaktkasten ===== -->
   <section class="abschnitt" id="kontakt" aria-labelledby="kontakt-titel">
     <div class="wrap wrap--mittel">
+      <p class="ueber">Kontakt</p>
       <h2 id="kontakt-titel">Anfrage und Kontakt</h2>
       <div class="kontakt">
         <form class="assistent" method="post" action="#kontakt" novalidate aria-labelledby="assistent-titel">

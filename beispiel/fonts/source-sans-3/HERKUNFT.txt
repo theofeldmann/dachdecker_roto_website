@@ -1,2 +1,0 @@
-Unveränderte Originaldateien von Adobe (npm-Paket source-sans@3.52.0, Ordner WOFF2/TTF).
-Lizenz: SIL Open Font License 1.1, siehe LICENSE.md.

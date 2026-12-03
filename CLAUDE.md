@@ -68,6 +68,15 @@ Abweichungen nur nach vorheriger Rücksprache mit dem Auftraggeber (Repo-Inhaber
 - **2026-12-01 – Hero-Schleier:** Der Schleier über dem Hintergrundvideo ist neutral fast schwarz (`rgba(10,11,14,…)`),
   nicht blau. Bei jeder Änderung Kontrast von Schrift gegen den hellsten Videopunkt messen (≥ 4,5:1).
 
+- **2026-12-03 – Gestaltung „professionell“ (löst die Optik der Elektrobetrieb-Vorlage ab; Funktionen bleiben):**
+  Vorgabe des Auftraggebers nach einem Foto in einem anderen Chat (Foto liegt hier nicht vor, es gilt diese Liste):
+  Hero als Vollbild-Video · sehr große, dünne Headline mit kleiner, gesperrter Zeile darüber · gedecktes Blaugrau mit
+  hellblauem Akzent · runde Buttons, große Kennzahlen, schlanke Navigation · „Liquid Glass“ (halbtransparente Panels,
+  abgerundete Karten). Umsetzung: Inter (200–600, lokal, OFL), Tokens `--c-dunkel #222d38`, `--c-accent #9dcdf3`,
+  `--c-accent-ink #1f5c8a`. **Runde Buttons gelten überall außer im Hero** (Hero bleibt nur Schrift, bestätigt am
+  2026-12-03). Kennzahlen im Hero nur mit belegbaren Werten (aktuell „5 Leistungen“); alles andere gelber Platzhalter.
+  Text-Kontrast bei jeder Änderung gegen den echten Hintergrund messen (Glas über Video, Navigation über hellen Flächen).
+
 ## Merkposten für die Umsetzung (aus den Reviews der Konzepte)
 - Menü nur einmal im DOM (eine Liste, mobil per `<details>` bzw. JS-Umschalter).
 - CSS mobile-first mit `min-width`-Queries.
