@@ -67,7 +67,7 @@ mark.platzhalter{background:var(--c-mark);color:var(--c-ink);padding:0 .3em;bord
 .kopf__inner{max-width:calc(76rem - 2 * var(--gut));pointer-events:auto;position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;height:3.5rem;padding:0 .5rem 0 1.4rem;border-radius:999px;
   background:rgba(24,31,39,.72);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
   border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 32px rgba(0,0,0,.22)}
-.marke{color:#fff;text-decoration:none;font:500 .9375rem/1 var(--f);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+.marke{display:inline-flex;align-items:center;min-height:2.75rem;color:#fff;text-decoration:none;font:500 .9375rem/1 var(--f);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
 .marke:hover{color:#fff}
 .menu-schalter{display:inline-flex;align-items:center;gap:.55rem;min-height:2.75rem;padding:0 1.1rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#fff;font:500 .9375rem var(--f);cursor:pointer}
 .menu-schalter__icon,.menu-schalter__icon::before{display:block;width:1.1rem;height:2px;background:currentColor;position:relative}
@@ -93,7 +93,7 @@ mark.platzhalter{background:var(--c-mark);color:var(--c-ink);padding:0 .3em;bord
   .menu-schalter{display:none}
   .js .hauptnav,.hauptnav{position:static;display:block;padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
   .hauptnav ul{display:flex;gap:1.6rem}
-  .hauptnav a{border:0;padding:.5rem 0;font-weight:300;font-size:.9375rem}
+  .hauptnav a{display:inline-flex;align-items:center;min-height:2.75rem;border:0;padding:0;font-weight:300;font-size:.9375rem}
   .kopf__kontakt{display:flex}
   .kopf__kontakt a:nth-child(n+2){display:none}      /* im schmalen Kopf nur die Telefonnummer; WhatsApp und Anfrage im Hero und in der Leiste */
 }
@@ -134,14 +134,14 @@ mark.platzhalter{background:var(--c-mark);color:var(--c-ink);padding:0 .3em;bord
 .held__video[hidden]{display:none}
 .held__hinweis{position:absolute;left:var(--gut);bottom:.6rem;max-width:60%;margin:0;font-size:.8125rem;text-align:left}
 @media (min-width:50rem) and (max-height:820px){.held{gap:1.25rem;padding-bottom:3.25rem}.held>.wrap{gap:1.5rem}.held h1{font-size:clamp(3rem,10.5vh,7.25rem);margin-bottom:1rem}.held__lead{margin-bottom:1.25rem}}
-@media (max-width:49.99rem){.held{gap:1.25rem;padding-top:calc(var(--kopf-h) + .5rem)}.held>.wrap{gap:1.25rem}.held h1{font-size:clamp(2.5rem,11vw,3.4rem);margin-bottom:1rem}.held__lead{margin-bottom:1rem;font-size:1rem}.ueber{margin-bottom:.8rem}.held__nummern{gap:.5rem 2rem}.held__nummern a{font-size:1.3rem;min-height:2.5rem}}
+@media (max-width:49.99rem){.held{gap:1.25rem;padding-top:calc(var(--kopf-h) + .5rem)}.held>.wrap{gap:1.25rem}.held h1{font-size:clamp(2.5rem,11vw,3.4rem);margin-bottom:1rem}.held__lead{margin-bottom:1rem;font-size:1rem}.ueber{margin-bottom:.8rem}.held__nummern{gap:.5rem 2rem}.held__nummern a{font-size:1.3rem;min-height:2.75rem}}
 @media (max-width:63.99rem){.held{padding-bottom:3.5rem;min-height:calc(100vh - var(--strip-h) - var(--callbar-h));min-height:calc(100svh - var(--strip-h) - var(--callbar-h))}}
 
 /* ---------- Abschnitte ---------- */
 .abschnitt{padding:clamp(4.5rem,10vw,8rem) 0}
 .abschnitt--ton{background:var(--c-surface)}
 .einleitung{color:var(--c-muted);max-width:40em;margin-bottom:2.5rem;font-weight:300;font-size:1.125rem}
-.ziel{font-weight:500}
+.ziel{font-weight:500;display:inline-flex;align-items:center;min-height:2.75rem}   /* Trefferfläche >= 44 px */
 .betrieb{display:grid;gap:2.5rem;align-items:center}
 @media (min-width:48rem){.betrieb{grid-template-columns:1.15fr 1fr;gap:5rem}}
 .ph{background:var(--c-accent-weich) repeating-linear-gradient(135deg,transparent 0 14px,rgba(31,92,138,.06) 14px 16px);border:1px dashed #8aa3b8;border-radius:var(--r-gross);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--c-muted);font-size:.9375rem;padding:1rem}
