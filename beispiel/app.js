@@ -96,20 +96,16 @@
   });
   if (tabs.length) waehle(tabs[0], false);
 
-  /* ---------- Ablauf: Linie folgt dem Scrollen ---------- */
+  /* ---------- Ablauf: Karten werden beim Scrollen hervorgehoben ---------- */
   const ablauf = document.querySelector('.ablauf');
   if (ablauf) {
     const schritte = [...ablauf.children];
     const aktualisieren = () => {
-      if (!bewegt()) { ablauf.style.setProperty('--fortschritt', 1); schritte.forEach((s) => s.classList.add('aktiv')); return; }
-      const r = ablauf.getBoundingClientRect();
+      if (!bewegt()) { schritte.forEach((s) => s.classList.add('aktiv')); return; }
       const mitte = window.innerHeight * 0.6;
-      const p = Math.min(1, Math.max(0, (mitte - r.top) / r.height));
-      ablauf.style.setProperty('--fortschritt', p.toFixed(3));
       schritte.forEach((s) => s.classList.toggle('aktiv', s.getBoundingClientRect().top < mitte));
     };
     window.addEventListener('scroll', () => requestAnimationFrame(aktualisieren), { passive: true });
-    document.addEventListener('bewegung', aktualisieren);
     aktualisieren();
   }
 

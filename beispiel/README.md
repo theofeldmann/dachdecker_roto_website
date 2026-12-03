@@ -22,7 +22,7 @@ Es gibt nur eine ruhige Animationsstufe („dezent“). Kein Umschalter, nichts 
 | Inhalte beim Scrollen | blenden sanft ein |
 | Dachform-Auswahl | Tabs, auch per Pfeiltasten |
 | Leistungskarten | Details immer sichtbar |
-| Ablauf | Linie füllt sich beim Scrollen |
+| Ablauf | vier Karten, die beim Scrollen hervorgehoben werden |
 | Vorher/Nachher | den runden Pfeil im Bild direkt ziehen (Maus, Touch, Stift) oder per Pfeiltasten/Home/End; auch Klick ins Bild |
 | Anfrage-Assistent | 3 Schritte (Attrappe); Übergabe an WhatsApp/E-Mail mit vorausgefülltem Text |
 
@@ -56,4 +56,4 @@ reduzierte Bewegung · ohne JavaScript.
 - **Kontrast:** Jeder Text wurde gegen den echten Hintergrund gemessen (Video zu vier Zeitpunkten, Glas auf weichgezeichnetem Foto, Navigation über hellen Flächen): niedrigster Wert 4,8:1 (Soll 4,5:1).
 
 ## Schriften
-Inter (Rasmus Andersson, SIL OFL 1.1), Stärken 200–600, lokale Latin-Teilmenge aus `@fontsource/inter` 5.3.0 – Lizenz und Herkunft in `fonts/inter/`.
+Inter (Rasmus Andersson, SIL OFL 1.1), Stärken 200–500, lokale Latin-Teilmenge aus `@fontsource/inter` 5.3.0 – Lizenz und Herkunft in `fonts/inter/`.
