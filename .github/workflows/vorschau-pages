@@ -34,3 +34,7 @@ jobs:
         run: |
           echo Add other actions to build,
           echo test, and deploy your project.
+git clone https://github.com/theofeldmann/dachdecker_roto_website.git
+cd dachdecker_roto_website
+git checkout claude/davidach-website-renewal-fym1m7
+mkdir -p .github/workflows
