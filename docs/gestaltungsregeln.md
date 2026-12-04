@@ -1,6 +1,6 @@
 # Gestaltungsregeln – Beispiel-Website Dachdeckerei DAVIDACH
 
-Stand 2026-12-03, geprüft gegen den Code durch einen unabhängigen Agenten. Gilt für `beispiel/` (Entwurf mit Platzhaltern).
+Stand 2026-12-04, geprüft gegen den Code durch einen unabhängigen Agenten. Gilt für `beispiel/` (Entwurf mit Platzhaltern).
 Alle Werte stammen aus `beispiel/stil.css`, `index.html` und `app.js`. Die Vorgaben des Auftraggebers stehen zusätzlich in
 `CLAUDE.md`. Bei Widerspruch gilt, was der Auftraggeber zuletzt gesagt hat. **Wer die Gestaltung ändert, führt dieses Dokument nach.**
 
@@ -37,7 +37,7 @@ Alle Werte stammen aus `beispiel/stil.css`, `index.html` und `app.js`. Die Vorga
 - **Unter 72 rem:** Statt der Links ein **Menü-Schalter** (44 px hoch, Icon + Text „Menü“, `aria-expanded` und `aria-controls`). Er öffnet ein Glas-Menü 0,5 rem unter der Pille über die volle Pillenbreite (`rgba(24,31,39,.92)`, Weichzeichner 20 px ohne Sättigung, Radius 28 px, Links Gewicht 400 mit feinen Trennlinien).
   Die Kopf-Kontaktlinks sind unter 72 rem ausgeblendet (dort stehen die Hero-Links). **Es gibt am Handy keine feste Kontaktleiste mehr** (entfernt am 2026-12-04): Telefon, WhatsApp und Anfrage stehen im Hero und im Kontaktabschnitt.
 - **Keine Buttons in der Navigation, nur Textlinks. Einzige Ausnahme: der Menü-Schalter am Handy.** Er ist ein Bedienelement ohne Ersatz und deshalb eine runde Pille.
-  *Das ist eine Annahme und muss der Auftraggeber bestätigen (er hatte „im Kopf nur Textlinks“ gesagt, später „runde Buttons überall außer im Hero“).*
+  *Vom Auftraggeber bestätigt am 2026-12-04.*
 - **Eine Menüliste im Quelltext** (kein zweites Menü). Jeder Menüpunkt kommt einmal vor. Die Kontaktwege dürfen zusätzlich im Kopf und im Hero stehen; „Kontakt“ und „Anfrage“ zeigen beide auf `#kontakt`.
 - **Beschriftungen für Screenreader:** Menü `aria-label="Hauptmenü"`, Kopf-Kontaktgruppe „Direktkontakt“ (jeder Name nur einmal).
 - Der Menü-Schalter ist ohne JavaScript ausgeblendet.
@@ -102,7 +102,7 @@ Die Pille ist keine schwebende Pille mehr: nicht sticky, Radius 28 px, deckend `
 
 ## 5. Hero (oberer Bereich der Startseite)
 
-1. **Vollbild:** füllt den Bildschirm (abzüglich Entwurfs-Streifen). Hero-Fuß (KI-Hinweis, „Video anhalten“) im ersten Bild: auf Desktops und Handys ab etwa 375×812 gemessen. Auf sehr kleinen Geräten (320×800, 360×780) muss man etwas scrollen.
+1. **Vollbild:** füllt den Bildschirm (abzüglich Entwurfs-Streifen). Hero-Fuß (KI-Hinweis, „Video anhalten“) im ersten Bild: auf Desktops und Handys ab etwa 375×812 gemessen. Auf sehr kleinen Geräten muss man etwas scrollen: bei 360×780 liegen KI-Hinweis und „Video anhalten“ 8–18 px unter dem Bild, bei 320×700 zusätzlich das Glas-Panel.
 2. **Inhalt von oben nach unten:** gesperrte Zeile · Headline · Lead-Text (höchstens 60 rem breit) · drei Kontaktwege · Glas-Panel mit Kennzahlen.
 3. **Kontaktwege:** Telefon, WhatsApp, Anfrage als große, unterstrichene Textlinks (Unterstreichung hellblau), alle gleich gestaltet. **Keine Buttons.** Trefferfläche 44 px hoch.
 4. **Kennzahlen:** nur belegbare Werte. Aktuell „5 Leistungen“ (fünf Leistungsbereiche der bisherigen Seite). „Projekte“ und „Gegründet“ bleiben gelbe Platzhalter, bis der Betrieb Zahlen liefert.
@@ -130,6 +130,7 @@ Die Pille ist keine schwebende Pille mehr: nicht sticky, Radius 28 px, deckend `
 - **Dachform-Auswahl** und **Antwortfelder** im Assistenten sind ebenfalls Pillen; gewählt = blaugrau gefüllt bzw. hellblau hinterlegt.
 - **Im Hero und in der Navigation: keine Buttons** (Ausnahme Menü-Schalter am Handy, siehe Abschnitt 2).
 - **Keine feste Leiste am Handy** (entfernt am 2026-12-04). Damit gibt es keinen dauerhaft sichtbaren Anruf-Button mehr; die Kontaktwege stehen im Hero und im Kontaktabschnitt.
+- **Kontaktabschnitt am Handy:** Direkt unter der Überschrift stehen zwei Textlinks „Anrufen: …“ und „WhatsApp: …“ (44 px hoch, ab 64 rem ausgeblendet), damit man nicht erst am Formular vorbei scrollen muss.
 - **Trefferfläche mindestens 44 px:** gilt für alle Links, Schalter und Felder (gemessen). Karten-Links sind über die **ganze Karte** klickbar.
 - **Fokusring:** 3 px, Abstand 3 px; auf Dunkel/Video `#9dcdf3`, auf Hell `#1f5c8a`. Videolink: Ring nach innen. Leistungskarten zeigen den Ring um die ganze Karte.
 

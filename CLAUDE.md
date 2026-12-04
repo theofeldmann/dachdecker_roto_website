@@ -50,7 +50,7 @@ Abweichungen nur nach vorheriger Rücksprache mit dem Auftraggeber (Repo-Inhaber
   und Komponentensprache (Source Serif 4 + Source Sans 3, Navy `#16304f`, Akzent `#1d4877`, Text `#1c2633`,
   Hero mit abgedunkeltem Hintergrundvideo + Play/Pause-Schalter + prefers-reduced-motion, zentrierte große
   Telefonnummern, abwechselnd getönte Abschnitte, Leistungsliste zweispaltig, dunkles Band, Kontaktkasten als
-  Definitionsliste, Karte nur als Platzhalter + Textlinks, dreispaltiger Footer, feste Anrufleiste mobil,
+  Definitionsliste, Karte nur als Platzhalter + Textlinks, dreispaltiger Footer, feste Anrufleiste mobil (am 2026-12-04 entfernt),
   gelbe Platzhalter `<mark class="platzhalter">`, Brotkrumen auf Unterseiten). Die Konzepte A–D in `konzepte/`
   sind damit verworfen und dienen nur noch als Archiv.
 - **2026-11-30 – Interaktiv:** Die Website soll interaktiv sein (Umfang in Klärung). Hintergrundvideo für den Hero
@@ -65,9 +65,6 @@ Abweichungen nur nach vorheriger Rücksprache mit dem Auftraggeber (Repo-Inhaber
   und unterstrichene Textlinks (Telefon, WhatsApp, Anfrage). Die Videosteuerung (WCAG 2.2.2) ist nur ein ganz kleiner
   Textlink „Video anhalten“ unten rechts im Hero (nicht in der Mitte, kein Knopf-Aussehen, Trefferfläche ~44 px).
   Im Kopf ebenfalls nur Textlinks; der Menü-Schalter am Handy ist als Bedienelement ausgenommen (bestätigt 2026-12-04).
-- **2026-12-04 – Keine feste Kontaktleiste am Handy:** Die untere Leiste (Anrufen/WhatsApp/Anfrage) ist entfernt. Kontaktwege
-  stehen im Hero (Textlinks), im Kopf (am Desktop: Telefon, ab 90 rem alle drei) und im Kontaktabschnitt. Kopf zwischen
-  72 rem und 90 rem nur mit Telefonnummer ist bestätigt.
 - **2026-12-01 – Hero-Schleier:** Der Schleier über dem Hintergrundvideo ist neutral fast schwarz (`rgba(10,11,14,…)`),
   nicht blau. Bei jeder Änderung Kontrast von Schrift gegen den hellsten Videopunkt messen (≥ 4,5:1).
 
@@ -81,6 +78,10 @@ Abweichungen nur nach vorheriger Rücksprache mit dem Auftraggeber (Repo-Inhaber
   Text-Kontrast bei jeder Änderung gegen den echten Hintergrund messen (Glas über Video, Navigation über hellen Flächen).
   **Ausführliches Regelwerk mit allen Werten (inkl. Navigation): `docs/gestaltungsregeln.md`** – bei Änderungen an der
   Gestaltung dort nachlesen und nachführen.
+- **2026-12-04 – Keine feste Kontaktleiste am Handy:** Die untere Leiste (Anrufen/WhatsApp/Anfrage) ist entfernt. Kontaktwege
+  stehen im Hero (Textlinks), im Kopf (am Desktop: Telefon, ab 90 rem alle drei) und im Kontaktabschnitt. Kopf zwischen
+  72 rem und 90 rem nur mit Telefonnummer ist bestätigt.
+  Am Handy stehen dafür Textlinks „Anrufen/WhatsApp“ oben im Kontaktabschnitt.
 
 ## Merkposten für die Umsetzung (aus den Reviews der Konzepte)
 - Menü nur einmal im DOM (eine Liste, mobil per `<details>` bzw. JS-Umschalter).

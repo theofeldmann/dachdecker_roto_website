@@ -130,7 +130,7 @@ mark.platzhalter{background:var(--c-mark);color:var(--c-ink);padding:0 .3em;bord
 .held__video:hover{color:var(--c-accent)}
 .held__video:focus-visible{outline-offset:-4px}
 .held__video[hidden]{display:none}
-.held__hinweis{position:absolute;left:var(--gut);bottom:.6rem;max-width:60%;margin:0;font-size:.8125rem;text-align:left}
+.held__hinweis{position:absolute;left:var(--gut);bottom:.6rem;max-width:calc(100% - 8rem);margin:0;font-size:.8125rem;text-align:left}
 @media (min-width:50rem) and (max-height:820px){.held{gap:1.25rem;padding-bottom:3.25rem}.held>.wrap{gap:1.5rem}.held h1{font-size:clamp(3rem,10.5vh,7.25rem);margin-bottom:1rem}.held__lead{margin-bottom:1.25rem}}
 @media (max-width:49.99rem){.held{gap:1.25rem;padding-top:calc(var(--kopf-h) + .5rem)}.held>.wrap{gap:1.25rem}.held h1{font-size:clamp(2.5rem,11vw,3.4rem);margin-bottom:1rem}.held__lead{margin-bottom:1rem;font-size:1rem}.ueber{margin-bottom:.8rem}.held__nummern{gap:.5rem 2rem}.held__nummern a{font-size:1.3rem;min-height:2.75rem}}
 @media (max-width:63.99rem){.held{padding-bottom:3.5rem}}
@@ -228,6 +228,10 @@ figcaption{margin-top:1rem;color:var(--c-muted)}
 /* ---------- Anfrage-Assistent ---------- */
 .kontakt{display:grid;gap:2rem;margin-top:2.5rem}
 .kontakt>*{min-width:0}
+/* Am Handy: schnelle Textlinks über dem Formular (Ersatz für die entfernte feste Leiste) */
+.kontakt__direkt{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;margin:1.25rem 0 0;font-size:1.125rem}
+.kontakt__direkt a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:500}
+@media (min-width:64rem){.kontakt__direkt{display:none}}
 @media (min-width:64rem){.kontakt{grid-template-columns:1.25fr 1fr;align-items:start;gap:2.5rem}}
 .assistent{background:var(--c-surface);border-radius:var(--r-gross);padding:clamp(1.5rem,4vw,2.5rem);box-shadow:0 24px 48px rgba(34,45,56,.08)}
 .assistent h3{font-weight:300;font-size:1.75rem;letter-spacing:-.02em}
