@@ -27,15 +27,13 @@
   --gut:1.25rem;
   --strip-h:3.4rem;              /* Höhe des Entwurfs-Streifens oben (mobil zweizeilig) */
   --kopf-h:4.75rem;              /* Platz der schlanken Navigation über dem Hero */
-  --callbar-h:calc(5rem + env(safe-area-inset-bottom));
   --dauer:.6s;
 }
 @media (min-width:50rem){:root{--gut:2.5rem;--strip-h:2.3rem}}
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:6rem;scroll-padding-bottom:calc(var(--callbar-h) + 1rem)}
-body{margin:0;background:var(--c-bg);color:var(--c-text);font:400 1.0625rem/1.65 var(--f);padding-bottom:var(--callbar-h);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
-@media (min-width:64rem){body{padding-bottom:0}html{scroll-padding-bottom:1rem}}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{margin:0;background:var(--c-bg);color:var(--c-text);font:400 1.0625rem/1.65 var(--f);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--f);color:var(--c-ink);margin:0 0 .6em}
 h2{font-weight:200;font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;letter-spacing:-.025em}
 strong{font-weight:500}
@@ -55,7 +53,7 @@ mark.platzhalter{background:var(--c-mark);color:var(--c-ink);padding:0 .3em;bord
 .ueber--hell,.konfig p.ueber{color:#cfe6f9}   /* helles Hellblau: auf dem Video-Hero >= 5:1 (das normale Hellblau erreichte nur 3,7:1) */
 
 /* Auf dunklem Grund ist der Fokusring hellblau */
-.kopf :focus-visible,.held :focus-visible,.abschnitt--foto :focus-visible,.fuss :focus-visible,.anrufleiste :focus-visible,.demo-banner :focus-visible,.kasten :focus-visible{outline-color:var(--c-accent)}
+.kopf :focus-visible,.held :focus-visible,.abschnitt--foto :focus-visible,.fuss :focus-visible,.demo-banner :focus-visible,.kasten :focus-visible{outline-color:var(--c-accent)}
 
 /* ---------- Skip-Link + Entwurfs-Streifen ---------- */
 .skip-link{position:absolute;left:1rem;top:-10rem;background:#fff;color:var(--c-ink);padding:.75rem 1.25rem;border-radius:999px;z-index:100;font-weight:500}
@@ -95,7 +93,7 @@ mark.platzhalter{background:var(--c-mark);color:var(--c-ink);padding:0 .3em;bord
   .hauptnav ul{display:flex;gap:1.6rem}
   .hauptnav a{display:inline-flex;align-items:center;min-height:2.75rem;border:0;padding:0;font-weight:300;font-size:.9375rem}
   .kopf__kontakt{display:flex}
-  .kopf__kontakt a:nth-child(n+2){display:none}      /* im schmalen Kopf nur die Telefonnummer; WhatsApp und Anfrage im Hero und in der Leiste */
+  .kopf__kontakt a:nth-child(n+2){display:none}      /* im schmalen Kopf nur die Telefonnummer; alle drei Kontaktwege stehen im Hero */
 }
 @media (min-width:90rem){.kopf__kontakt a:nth-child(n+2){display:inline-flex}}
 
@@ -135,7 +133,7 @@ mark.platzhalter{background:var(--c-mark);color:var(--c-ink);padding:0 .3em;bord
 .held__hinweis{position:absolute;left:var(--gut);bottom:.6rem;max-width:60%;margin:0;font-size:.8125rem;text-align:left}
 @media (min-width:50rem) and (max-height:820px){.held{gap:1.25rem;padding-bottom:3.25rem}.held>.wrap{gap:1.5rem}.held h1{font-size:clamp(3rem,10.5vh,7.25rem);margin-bottom:1rem}.held__lead{margin-bottom:1.25rem}}
 @media (max-width:49.99rem){.held{gap:1.25rem;padding-top:calc(var(--kopf-h) + .5rem)}.held>.wrap{gap:1.25rem}.held h1{font-size:clamp(2.5rem,11vw,3.4rem);margin-bottom:1rem}.held__lead{margin-bottom:1rem;font-size:1rem}.ueber{margin-bottom:.8rem}.held__nummern{gap:.5rem 2rem}.held__nummern a{font-size:1.3rem;min-height:2.75rem}}
-@media (max-width:63.99rem){.held{padding-bottom:3.5rem;min-height:calc(100vh - var(--strip-h) - var(--callbar-h));min-height:calc(100svh - var(--strip-h) - var(--callbar-h))}}
+@media (max-width:63.99rem){.held{padding-bottom:3.5rem}}
 
 /* ---------- Abschnitte ---------- */
 .abschnitt{padding:clamp(4.5rem,10vw,8rem) 0}
@@ -281,15 +279,6 @@ figcaption{margin-top:1rem;color:var(--c-muted)}
 .fuss h2{color:#fff;font:500 .75rem/1.4 var(--f);letter-spacing:.24em;text-transform:uppercase;margin-bottom:1rem}
 .fuss ul{list-style:none;margin:0;padding:0}.fuss li{margin:.2rem 0}
 .fuss__unten{border-top:1px solid rgba(255,255,255,.16);margin-top:2.5rem;padding-top:1rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
-
-/* ---------- Feste Kontaktleiste (Handy): Glas-Pille mit drei gleichen runden Buttons ---------- */
-.anrufleiste{position:fixed;left:.6rem;right:.6rem;bottom:calc(.6rem + env(safe-area-inset-bottom));z-index:50;display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;padding:.4rem;border-radius:999px;
-  background:rgba(24,31,39,.84);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 32px rgba(0,0,0,.28)}
-.anrufleiste a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.5rem;border-radius:999px;text-decoration:none;font-weight:500;font-size:.9375rem;line-height:1.2;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
-.anrufleiste small{font-weight:300;font-size:.6875rem;white-space:nowrap}
-@media (max-width:23rem){.anrufleiste small.tabular{display:none}}
-.anrufleiste a:focus-visible{outline:3px solid var(--c-accent);outline-offset:-5px}
-@media (min-width:64rem){.anrufleiste{display:none}}
 
 /* ---------- Einblenden beim Scrollen (ruhig) ---------- */
 .bewegung-dezent [data-einblenden]{opacity:0;transition:opacity .6s ease}

@@ -33,13 +33,13 @@ Alle Werte stammen aus `beispiel/stil.css`, `index.html` und `app.js`. Die Vorga
 ### Inhalt
 - **Mitte (ab 72 rem = 1152 px):** Leistungen · Referenzen · Über uns · Dachfenster-Konfigurator · Kontakt. Schrift 15 px, Gewicht 300, weiß, Abstand 1,6 rem, kein Umbruch, Hover hellblau, Trefferfläche 44 px hoch.
 - **Rechts (ab 72 rem):** nur die Telefonnummer als unterstrichener Textlink (Gewicht 500, 15 px). **Ab 90 rem (1440 px)** kommen WhatsApp und Anfrage dazu, alle drei gleich gestaltet.
-  Zwischen 1152 und 1439 px steht im Kopf bewusst nur das Telefon (Platzgründe). Im Hero und in der Handy-Leiste sind alle drei gleich stark sichtbar.
+  Zwischen 1152 und 1439 px steht im Kopf bewusst nur das Telefon (Platzgründe). Im Hero sind alle drei gleich stark sichtbar.
 - **Unter 72 rem:** Statt der Links ein **Menü-Schalter** (44 px hoch, Icon + Text „Menü“, `aria-expanded` und `aria-controls`). Er öffnet ein Glas-Menü 0,5 rem unter der Pille über die volle Pillenbreite (`rgba(24,31,39,.92)`, Weichzeichner 20 px ohne Sättigung, Radius 28 px, Links Gewicht 400 mit feinen Trennlinien).
-  Die Kopf-Kontaktlinks sind unter 72 rem ausgeblendet (dort stehen Hero-Links und Handy-Leiste).
+  Die Kopf-Kontaktlinks sind unter 72 rem ausgeblendet (dort stehen die Hero-Links). **Es gibt am Handy keine feste Kontaktleiste mehr** (entfernt am 2026-12-04): Telefon, WhatsApp und Anfrage stehen im Hero und im Kontaktabschnitt.
 - **Keine Buttons in der Navigation, nur Textlinks. Einzige Ausnahme: der Menü-Schalter am Handy.** Er ist ein Bedienelement ohne Ersatz und deshalb eine runde Pille.
   *Das ist eine Annahme und muss der Auftraggeber bestätigen (er hatte „im Kopf nur Textlinks“ gesagt, später „runde Buttons überall außer im Hero“).*
-- **Eine Menüliste im Quelltext** (kein zweites Menü). Jeder Menüpunkt kommt einmal vor. Die Kontaktwege dürfen zusätzlich im Kopf, im Hero und in der Leiste stehen; „Kontakt“ und „Anfrage“ zeigen beide auf `#kontakt`.
-- **Beschriftungen für Screenreader:** Menü `aria-label="Hauptmenü"`, Kopf-Kontaktgruppe „Direktkontakt“, Handy-Leiste „Schnellkontakt“ (jeder Name nur einmal).
+- **Eine Menüliste im Quelltext** (kein zweites Menü). Jeder Menüpunkt kommt einmal vor. Die Kontaktwege dürfen zusätzlich im Kopf und im Hero stehen; „Kontakt“ und „Anfrage“ zeigen beide auf `#kontakt`.
+- **Beschriftungen für Screenreader:** Menü `aria-label="Hauptmenü"`, Kopf-Kontaktgruppe „Direktkontakt“ (jeder Name nur einmal).
 - Der Menü-Schalter ist ohne JavaScript ausgeblendet.
 
 ### Verhalten (Handy-Menü)
@@ -102,7 +102,7 @@ Die Pille ist keine schwebende Pille mehr: nicht sticky, Radius 28 px, deckend `
 
 ## 5. Hero (oberer Bereich der Startseite)
 
-1. **Vollbild:** füllt den Bildschirm (abzüglich Entwurfs-Streifen, am Handy zusätzlich abzüglich fester Leiste). Hero-Fuß (KI-Hinweis, „Video anhalten“) im ersten Bild: auf Desktops und Handys ab etwa 375×812 gemessen. Auf sehr kleinen Geräten (320×800, 360×780) muss man etwas scrollen.
+1. **Vollbild:** füllt den Bildschirm (abzüglich Entwurfs-Streifen). Hero-Fuß (KI-Hinweis, „Video anhalten“) im ersten Bild: auf Desktops und Handys ab etwa 375×812 gemessen. Auf sehr kleinen Geräten (320×800, 360×780) muss man etwas scrollen.
 2. **Inhalt von oben nach unten:** gesperrte Zeile · Headline · Lead-Text (höchstens 60 rem breit) · drei Kontaktwege · Glas-Panel mit Kennzahlen.
 3. **Kontaktwege:** Telefon, WhatsApp, Anfrage als große, unterstrichene Textlinks (Unterstreichung hellblau), alle gleich gestaltet. **Keine Buttons.** Trefferfläche 44 px hoch.
 4. **Kennzahlen:** nur belegbare Werte. Aktuell „5 Leistungen“ (fünf Leistungsbereiche der bisherigen Seite). „Projekte“ und „Gegründet“ bleiben gelbe Platzhalter, bis der Betrieb Zahlen liefert.
@@ -114,9 +114,9 @@ Die Pille ist keine schwebende Pille mehr: nicht sticky, Radius 28 px, deckend `
 ## 6. Liquid Glass
 
 - Halbtransparente Fläche + Weichzeichner 20–24 px (Sättigung 150 %, außer im Mobilmenü), **helle Kante** (1 px weiß, 18–26 %) und weicher Schatten.
-- Deckkraft je Fläche: Navigation `.72`, Mobilmenü `.92`, Handy-Leiste `.84`, Hero-Panel `.42` (über dem dunklen Video), Leistungs-Karten `rgba(255,255,255,.10)` (Hover `.16`) auf dem Foto-Abschnitt.
+- Deckkraft je Fläche: Navigation `.72`, Mobilmenü `.92`, Hero-Panel `.42` (über dem dunklen Video), Leistungs-Karten `rgba(255,255,255,.10)` (Hover `.16`) auf dem Foto-Abschnitt.
 - Radius **28 px** für Panels und Karten, 20 px für kleine Flächen.
-- **Weiße Schrift auf Glas nur, wo die Fläche dunkel genug ist:** auf Video/Foto, und bei Navigation und Handy-Leiste, weil deren Deckkraft so hoch ist, dass sie auch über hellen Abschnitten dunkel bleiben. Sonst gilt: über hellem Grund kein Glas mit weißer Schrift.
+- **Weiße Schrift auf Glas nur, wo die Fläche dunkel genug ist:** auf Video/Foto, und bei der Navigation, weil deren Deckkraft so hoch ist, dass sie auch über hellen Abschnitten dunkel bleibt. Sonst gilt: über hellem Grund kein Glas mit weißer Schrift.
 - Glas-Flächen werden **nicht** gestapelt (kein Glas auf Glas).
 - Leistungs- und Konfigurator-Abschnitt liegen auf dem weichgezeichneten Standbild des Videos mit neutralem Schleier (`rgba(10,11,14,.66)`).
 
@@ -129,9 +129,9 @@ Die Pille ist keine schwebende Pille mehr: nicht sticky, Radius 28 px, deckend `
 - **Auf dunklem Grund/Glas:** gefüllt hellblau (`#9dcdf3`, Schrift `#10202c`).
 - **Dachform-Auswahl** und **Antwortfelder** im Assistenten sind ebenfalls Pillen; gewählt = blaugrau gefüllt bzw. hellblau hinterlegt.
 - **Im Hero und in der Navigation: keine Buttons** (Ausnahme Menü-Schalter am Handy, siehe Abschnitt 2).
-- **Handy-Leiste** (unten, fest, `z-index` 50): Glas-Pille mit **drei gleich großen runden Buttons** (Anrufen, WhatsApp, Anfrage), 56 px hoch, Abstand unten 0,6 rem plus Sicherheitsabstand des Geräts. Unter 23 rem Breite entfallen die Nummern. Ab 64 rem ausgeblendet. Die Seite bekommt unten Platz (`padding-bottom`, `scroll-padding-bottom`), damit nichts verdeckt wird.
+- **Keine feste Leiste am Handy** (entfernt am 2026-12-04). Damit gibt es keinen dauerhaft sichtbaren Anruf-Button mehr; die Kontaktwege stehen im Hero und im Kontaktabschnitt.
 - **Trefferfläche mindestens 44 px:** gilt für alle Links, Schalter und Felder (gemessen). Karten-Links sind über die **ganze Karte** klickbar.
-- **Fokusring:** 3 px, Abstand 3 px; auf Dunkel/Video `#9dcdf3`, auf Hell `#1f5c8a`. Videolink und Handy-Leiste: Ring nach innen. Leistungskarten zeigen den Ring um die ganze Karte.
+- **Fokusring:** 3 px, Abstand 3 px; auf Dunkel/Video `#9dcdf3`, auf Hell `#1f5c8a`. Videolink: Ring nach innen. Leistungskarten zeigen den Ring um die ganze Karte.
 
 ---
 
@@ -140,8 +140,8 @@ Die Pille ist keine schwebende Pille mehr: nicht sticky, Radius 28 px, deckend `
 - Reihenfolge: Hero → Über uns (weiß) → Dachform wählen (hell) → Leistungen (Foto + Glas-Karten) → Ablauf (hell) → Dachfenster (Foto + Glas-Karte) → Referenzen (weiß) → Anfrage und Kontakt (hell) → Fuß (dunkel, oben gerundet).
 - Jeder Abschnitt beginnt mit der **gesperrten Zeile** (`.ueber`), dann einer dünnen h2.
 - Abschnittsabstand 72–128 px. Inhaltsbreite höchstens 68 rem; Hero, Navigation und Fuß 76 rem. Seitenrand 20 px (Handy) / 40 px (ab 50 rem).
-- **Breakpoints:** `min-width` 26 rem (Antwortfelder zweispaltig), 48 rem (Leistungen, Referenzen, Fuß mehrspaltig), 50 rem (größerer Seitenrand, Hero-Panel), 64 rem (Desktop-Raster, Handy-Leiste weg), 72 rem (Navigation mit Links), 90 rem (alle drei Kontaktlinks im Kopf).
-  Sonderfälle: `max-width` 49,99 rem und 63,99 rem (kompakter Handy-Hero), 23 rem (Leiste ohne Nummern), Fensterhöhe ≤ 820 px (niedrigerer Hero).
+- **Breakpoints:** `min-width` 26 rem (Antwortfelder zweispaltig), 48 rem (Leistungen, Referenzen, Fuß mehrspaltig), 50 rem (größerer Seitenrand, Hero-Panel), 64 rem (Desktop-Raster), 72 rem (Navigation mit Links), 90 rem (alle drei Kontaktlinks im Kopf).
+  Sonderfälle: `max-width` 49,99 rem und 63,99 rem (kompakter Handy-Hero), Fensterhöhe ≤ 820 px (niedrigerer Hero).
   *Technische Schuld:* Die Handy-Sonderregeln nutzen `max-width`; für die Endfassung auf rein mobile-first (`min-width`) umstellen.
 - Kein seitliches Scrollen auf 320–1440 px.
 - Referenzen: Vorher/Nachher-Bild mit **ziehbarem runden Pfeil im Bild** (Griff 44 px; Maus, Finger, Stift; Pfeiltasten in 5er-Schritten, mit Shift 10; Home/End; Touch zieht erst ab 8 px waagerechter Bewegung, senkrechtes Wischen scrollt die Seite). Kein separater Regler.
@@ -172,7 +172,7 @@ Die Pille ist keine schwebende Pille mehr: nicht sticky, Radius 28 px, deckend `
 
 ## 11. Barrierefreiheit und Messung
 
-- Tastatur: sichtbarer Fokus überall, nichts von Navigation oder fester Leiste verdeckt (`scroll-padding`).
+- Tastatur: sichtbarer Fokus überall, nichts von der Navigation verdeckt (`scroll-padding-top`).
 - Eine Menüliste, Landmarken (`header`, `nav`, `main`, `footer`), Überschriften in Reihenfolge, Alt-Texte/Beschriftungen für alle Bilder und Platzhalter.
 - **Vor jeder Änderung an Farben, Schleier, Glas oder Video:** Kontrast jedes Textes gegen den echten Hintergrund messen (Video zu mehreren Zeitpunkten, Glas, Navigation über hellen Flächen). Niedrigster Wert zuletzt: 4,8:1.
 - Prüfen: kein horizontales Scrollen (320/390/768/1024/1440 px), 0 JavaScript-Fehler, 0 externe Anfragen, ohne JavaScript nutzbar, mit „Bewegung reduzieren“, alle Bedienelemente ≥ 44 px.
@@ -188,9 +188,13 @@ Die Pille ist keine schwebende Pille mehr: nicht sticky, Radius 28 px, deckend `
 
 ---
 
-## 13. Offene Punkte (beim Auftraggeber klären)
+## 13. Entscheidungen des Auftraggebers und offene Punkte
 
-1. **Menü-Schalter am Handy** als runde Pille: Ausnahme von „im Kopf nur Textlinks“ (siehe Abschnitt 2).
-2. **Feste Handy-Leiste** (drei runde Buttons): bleiben, nur Schrift oder wegfallen? Bis zur Entscheidung bleibt sie.
-3. **Kopf zwischen 1152 und 1439 px** zeigt nur das Telefon, nicht alle drei Kontaktwege.
-4. **Handy-Sonderregeln mit `max-width`** statt rein mobile-first (technische Schuld, bei der Endfassung beheben).
+**Entschieden am 2026-12-04**
+1. Menü-Schalter am Handy als runde Pille: **ok** (Ausnahme von „im Kopf nur Textlinks“).
+2. Feste Kontaktleiste am Handy: **entfernt.**
+3. Kopf zwischen 1152 und 1439 px nur mit Telefonnummer: **ok.**
+
+**Offen**
+- Handy-Sonderregeln nutzen `max-width` statt rein mobile-first (technische Schuld, bei der Endfassung beheben).
+- Auf sehr kleinen Geräten (320×700, 360×780) ist der Hero-Text länger als der Bildschirm; der Hero-Fuß liegt dort unter dem ersten Bild.

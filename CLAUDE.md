@@ -64,8 +64,10 @@ Abweichungen nur nach vorheriger Rücksprache mit dem Auftraggeber (Repo-Inhaber
 - **2026-11-30 – Startseite nur Schrift:** Im oberen Bereich (Hero) der Startseite keine Knöpfe: nur Überschrift, Text
   und unterstrichene Textlinks (Telefon, WhatsApp, Anfrage). Die Videosteuerung (WCAG 2.2.2) ist nur ein ganz kleiner
   Textlink „Video anhalten“ unten rechts im Hero (nicht in der Mitte, kein Knopf-Aussehen, Trefferfläche ~44 px).
-  Im Kopf ebenfalls nur Textlinks (Annahme: der Menü-Schalter am Handy ist als Bedienelement ausgenommen, vom Auftraggeber
-  zu bestätigen). Offen: feste mobile Kontaktleiste (bleibt bis zur Entscheidung).
+  Im Kopf ebenfalls nur Textlinks; der Menü-Schalter am Handy ist als Bedienelement ausgenommen (bestätigt 2026-12-04).
+- **2026-12-04 – Keine feste Kontaktleiste am Handy:** Die untere Leiste (Anrufen/WhatsApp/Anfrage) ist entfernt. Kontaktwege
+  stehen im Hero (Textlinks), im Kopf (am Desktop: Telefon, ab 90 rem alle drei) und im Kontaktabschnitt. Kopf zwischen
+  72 rem und 90 rem nur mit Telefonnummer ist bestätigt.
 - **2026-12-01 – Hero-Schleier:** Der Schleier über dem Hintergrundvideo ist neutral fast schwarz (`rgba(10,11,14,…)`),
   nicht blau. Bei jeder Änderung Kontrast von Schrift gegen den hellsten Videopunkt messen (≥ 4,5:1).
 
@@ -83,9 +85,8 @@ Abweichungen nur nach vorheriger Rücksprache mit dem Auftraggeber (Repo-Inhaber
 ## Merkposten für die Umsetzung (aus den Reviews der Konzepte)
 - Menü nur einmal im DOM (eine Liste, mobil per `<details>` bzw. JS-Umschalter).
 - CSS mobile-first mit `min-width`-Queries (die Handy-Sonderregeln im Beispiel nutzen noch `max-width`: in der Endfassung umstellen).
-- Feste Kontaktleiste als `<aside aria-label="Schnellkontakt">`, `scroll-padding-bottom` gegen verdeckten Fokus, Fokusring innen (`outline-offset` negativ).
 - Skip-Link-Fokus mit ausreichendem Kontrast auch über dem Entwurfsbanner.
 - Alle Platzhalter (`[Ort]`, `[Zeitraum]` …) einheitlich gelb markiert; keine neuen Qualitätsversprechen ohne Marker.
 - Desktop-Menü erst ab 72 rem (1152 px), darunter Mobilmenü mit Menü-Schalter; `white-space:nowrap` für Menüpunkte.
-- Trefferflächen ≥ 44×44 px für alle Links/Schalter in Leisten und Karten.
+- Trefferflächen ≥ 44×44 px für alle Links/Schalter und Karten.
 - Hintergrundvideo als eigene Datei (nicht Base64 im HTML wie in der Vorlage), Poster-Bild, `preload="metadata"`, Pause-Schalter, reduced-motion.
